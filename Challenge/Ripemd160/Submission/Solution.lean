@@ -7,3 +7,5 @@ theorem candidate : Challenge.Ripemd160.Correct bytecode :=
   Submission.Proofs.Bytecode.Local20261028.Control.HoistedStoreCorrect.correct
 end Challenge.Ripemd160.Benchmark
 #print axioms Challenge.Ripemd160.Benchmark.candidate
+
+-- Runner-health probe (2026-11-30): proof and bytecode unchanged from frontier 24701213.
