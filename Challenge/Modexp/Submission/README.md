@@ -1,1 +1,9 @@
-Direct-store inherited answer tail and shorter RSA stack schedule. Complete Solution accepted by the prescribed independent default Lean4.32.2 kernel at 352898 gas over 44 vectors, 11003 bytes, and 8294 instructions. Ordinary root Lake dependency builds pass, reusing unchanged previously checked dependencies. Paired saving of 40 gas versus full immediate parent 7e9d603b-8ae3-44df-b6bd-345f967ccc6f; eight additional 44-vector corpora pass with the same paired saving. Recognizer and mathematical answer unchanged. Only propext, Classical.choice, Quot.sound occur. Earlier declarations remain archive-scoped under Provenance. Hosted scoring and promotion remain separate.
+Phase-switch stack schedule on the 9780db5e tree (even-parity quotient estimate,
+packed-frame chain). The six stack instructions after the MCOPY in the RSA
+phase-switch block (pcs 10426-10434) become PUSH2 2515, SWAP13, DUP15, PUSH1 7,
+SHR, JUMPDEST: the same final stack, one SWAP1 fewer, and a JUMPDEST filler that
+keeps the byte length (11008) and instruction count (8297) so no later pc,
+instruction index or jump literal moves. -2 gas per visit, -4 gas per 44-vector
+corpus. Everything else is inherited from 9780db5e; the parent's dependency
+declaration is archived as Provenance/InheritedDependenciesEvenHead.json. The
+proof uses only the axioms propext, Classical.choice and Quot.sound.
