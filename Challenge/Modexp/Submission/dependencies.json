@@ -1,1 +1,51 @@
-[{"submissionId":"7e9d603b-8ae3-44df-b6bd-345f967ccc6f","rationale":"Complete literal-mask and compaction implementation parent, including all inherited algorithms, memo recognizer and answer certificate, RSA arithmetic, dispatch, fallbacks, and universal correctness proofs. This child changes only the existing constant-return mechanism, early code relocations, and one RSA stack schedule. Inherited dependency declarations remain archive-scoped under Provenance.","evidence":"The existing certified answer is written directly with PUSH32/PUSH0/MSTORE/MSIZE, saving 6 paired gas. The RSA stack schedule saves 34 paired gas over 17 local visits. The full isolated Solution, normal root Lake dependency builds, and prescribed independent default Lean4.32.2 kernel accept the exact 11003-byte, 8294-instruction child at 352898 gas over 44 vectors. Eight additional 44-vector corpora pass with exact 40 paired gas versus this complete parent.","citations":[{"submissionId":"7e9d603b-8ae3-44df-b6bd-345f967ccc6f","path":"Challenge/Modexp/Submission/Proofs/Prepared/MemoAnswer.lean","fileSha256":"3baeaabf62e606b59b96c965088c1f91d1cec41cb4d4dbcda0e5650a2d75ad80","startLine":13,"endLine":112},{"submissionId":null,"path":"Challenge/Modexp/Submission/Proofs/Prepared/MemoAnswer.lean","fileSha256":"919781482892aa5c161257351c05518299caf243c8aaa01420bcc8c6235d084e","startLine":13,"endLine":79},{"submissionId":"7e9d603b-8ae3-44df-b6bd-345f967ccc6f","path":"Challenge/Modexp/Submission/Proofs/Prepared/R5CacheRaw.lean","fileSha256":"075606e8079b34028b2305137421a7da0565fd6903ff91929caf11b93a52c219","startLine":1109,"endLine":1151},{"submissionId":null,"path":"Challenge/Modexp/Submission/Proofs/Prepared/R5CacheRaw.lean","fileSha256":"940faf06a847b8d5fb345244a97a553f11e979a6853595e863d6d82d3ee4d552","startLine":1152,"endLine":1162}]}]
+[
+ {
+  "submissionId": "c88e5418-048b-4721-83ab-1e7db2260109",
+  "rationale": "Complete implementation parent (own account, 'Shorter return-address frame in the RSA phase switch'): every algorithm, route, memo certificate, R5/R9 RSA kernels, fallback and the universal Correct proof are inherited, together with its declared ancestors (9780db5e, 013f7bec, 5820486c, e32348c5 and through them the promoted 8ec1b35f line). This child only removes the two memory loads that materialise the dead 'pbi' caller-frame slot around the RSA-2048 cached-inverse square loop and retargets the matching proof hypotheses; byte length and instruction count are unchanged.",
+  "evidence": "Parent re-verified locally with the prescribed benchmark (BENCHMARK_INSECURE_LOCAL=1, independent Lean default kernel): 352602 gas, 44/44. Child: same 11008 bytes and 8297 instructions, exactly -12 gas on every tested 44-vector corpus (seeds 0,1,2,3,7; two RSA-2048 vectors x two sites x -3 gas), no wrong output on seeds 0-5,11,99,12345; Comparator accepts the child theorem.",
+  "citations": [
+   {
+    "submissionId": "c88e5418-048b-4721-83ab-1e7db2260109",
+    "path": "Challenge/Modexp/Submission/Proofs/Cycle/CachedInverse.lean",
+    "fileSha256": "bdbcb4fcb4f6d5adbb1ae6c8f516c73544cb98131d0ce394477fed76d34dd0f7",
+    "startLine": 40,
+    "endLine": 53
+   },
+   {
+    "submissionId": null,
+    "path": "Challenge/Modexp/Submission/Proofs/Cycle/CachedInverse.lean",
+    "fileSha256": "f68c8b88fd23d60b1c88721f2222523fc8ab40b35a2e0447a6e03c4e0764a4d3",
+    "startLine": 40,
+    "endLine": 53
+   },
+   {
+    "submissionId": "c88e5418-048b-4721-83ab-1e7db2260109",
+    "path": "Challenge/Modexp/Submission/Proofs/CycleGlobal/DirectEightRaw.lean",
+    "fileSha256": "0403929291f861464169bbaa841c479a2d9627d4c64caa4a0b18ee555b5611f4",
+    "startLine": 49,
+    "endLine": 62
+   },
+   {
+    "submissionId": null,
+    "path": "Challenge/Modexp/Submission/Proofs/CycleGlobal/DirectEightRaw.lean",
+    "fileSha256": "db4926db0087d60972a732eafd645051b972a8ad93cec3a20947921250ace24e",
+    "startLine": 49,
+    "endLine": 62
+   },
+   {
+    "submissionId": "c88e5418-048b-4721-83ab-1e7db2260109",
+    "path": "Challenge/Modexp/Submission/Proofs/Cycle/PersistentBinding.lean",
+    "fileSha256": "3468bc5cb475cfd454b2cc3f9c01002affd648f830ef90776578f5a31f02410b",
+    "startLine": 61,
+    "endLine": 74
+   },
+   {
+    "submissionId": null,
+    "path": "Challenge/Modexp/Submission/Proofs/Cycle/PersistentBinding.lean",
+    "fileSha256": "38bae6d614fa504ebe4a238b259d39afa6eb082051a80030293f68faf98da0f2",
+    "startLine": 61,
+    "endLine": 74
+   }
+  ]
+ }
+]
