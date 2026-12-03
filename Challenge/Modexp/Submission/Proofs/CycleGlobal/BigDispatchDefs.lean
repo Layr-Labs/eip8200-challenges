@@ -40,25 +40,25 @@ def pushAt (index : Nat) (width : Fin 33) (value : UInt256)
 def bigJumpPath := Dispatch.wordJumpPath
 def bigCheckExpPath :
     List (Challenge.EvmProof.Stepper.Located CycleSubmission.Artifact.artifact .Osaka) :=
-  [opAt 368 .JUMPDEST,
-   opAt 369 (.Dup ⟨2,by decide⟩),
-   pushAt 370 1 96,
-   opAt 371 .ADD]
+  [opAt 367 .JUMPDEST,
+   opAt 368 (.Dup ⟨2,by decide⟩),
+   pushAt 369 1 96,
+   opAt 370 .ADD]
 def bigCheckModPath :
     List (Challenge.EvmProof.Stepper.Located CycleSubmission.Artifact.artifact .Osaka) :=
-  [opAt 372 (.Dup ⟨2,by decide⟩),
-   opAt 373 (.Dup ⟨1,by decide⟩),
-   opAt 374 .ADD]
+  [opAt 371 (.Dup ⟨2,by decide⟩),
+   opAt 372 (.Dup ⟨1,by decide⟩),
+   opAt 373 .ADD]
 def bigCheckComparePath :
     List (Challenge.EvmProof.Stepper.Located CycleSubmission.Artifact.artifact .Osaka) :=
-  [pushAt 375 1 32,
-   opAt 376 (.Dup ⟨3,by decide⟩),
-   opAt 377 .GT]
+  [pushAt 374 1 32,
+   opAt 375 (.Dup ⟨3,by decide⟩),
+   opAt 376 .GT]
 /-- `PUSH1 236; JUMPI` (pc 580..582): the taken branch is the fallback entry itself. -/
 def bigCheckJumpPath :
     List (Challenge.EvmProof.Stepper.Located CycleSubmission.Artifact.artifact .Osaka) :=
-  [pushAt 378 1 174,
-   opAt 379 .JUMPI]
+  [pushAt 377 1 174,
+   opAt 378 .JUMPI]
 def bigCheckPath := bigCheckExpPath++bigCheckModPath ++
   bigCheckComparePath++bigCheckJumpPath
 def bigExpOffsetState (input : ByteArray) : State :=
@@ -91,5 +91,5 @@ def bigEntryState (input : ByteArray) : State :=
 /-- The dispatcher's exit state is the fallback's entry state. -/
 abbrev bigCheckedState (input : ByteArray) : State := bigEntryState input
 theorem jump704 : Decode.isValidJumpDest CycleSubmission.Artifact.bytecode 174 = true :=
-  CycleSubmission.Global.Binding.jumpDest 133 (by rfl)
+  CycleSubmission.Global.Binding.jumpDest 132 (by rfl)
 end CycleSubmission.Global.BigDispatch

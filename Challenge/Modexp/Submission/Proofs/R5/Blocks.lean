@@ -22,38 +22,38 @@ open Challenge.Modexp.Submission.Proofs.Bytecode.WindowNibbleKernel
 open WindowTwentyOneBinding WindowTwentyOneSlice
 open CycleSubmission
 def squareBlock : Block Artifact.artifact .Osaka 8852 SquareRun.sqProgram :=
-  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 6613 471 8852 SquareRun.sqProgram
-    (by change 6613+471 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
+  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 6609 470 8852 SquareRun.sqProgram
+    (by change 6609+470 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
     (by rw [CycleSubmission.PCCertificate.selectedPC _ (by decide)]; rfl)
     (by rw [Challenge.Modexp.Submission.Proofs.Fast.CRTSliceFast.locations_map]; rfl)
     (by decide)
 def productSeg0Block : Block Artifact.artifact .Osaka 9475 ProductRun.prSeg0Program :=
-  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 7086 67 9475 ProductRun.prSeg0Program
-    (by change 7086+67 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
+  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 7081 67 9475 ProductRun.prSeg0Program
+    (by change 7081+67 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
     (by rw [CycleSubmission.PCCertificate.selectedPC _ (by decide)]; rfl)
     (by rw [Challenge.Modexp.Submission.Proofs.Fast.CRTSliceFast.locations_map]; rfl)
     (by decide)
 def productSeg1Block : Block Artifact.artifact .Osaka 9550 ProductRun.prSeg1Program :=
-  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 7153 154 9550 ProductRun.prSeg1Program
-    (by change 7153+154 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
+  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 7148 154 9550 ProductRun.prSeg1Program
+    (by change 7148+154 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
     (by rw [CycleSubmission.PCCertificate.selectedPC _ (by decide)]; rfl)
     (by rw [Challenge.Modexp.Submission.Proofs.Fast.CRTSliceFast.locations_map]; rfl)
     (by decide)
 def productSeg2Block : Block Artifact.artifact .Osaka 9722 ProductRun.prSeg2Program :=
-  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 7307 110 9722 ProductRun.prSeg2Program
-    (by change 7307+110 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
+  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 7302 107 9722 ProductRun.prSeg2Program
+    (by change 7302+107 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
     (by rw [CycleSubmission.PCCertificate.selectedPC _ (by decide)]; rfl)
     (by rw [Challenge.Modexp.Submission.Proofs.Fast.CRTSliceFast.locations_map]; rfl)
     (by decide)
 def productSeg3Block : Block Artifact.artifact .Osaka 9845 ProductRun.prSeg3Program :=
-  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 7417 267 9845 ProductRun.prSeg3Program
-    (by change 7417+267 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
+  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 7409 267 9845 ProductRun.prSeg3Program
+    (by change 7409+267 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
     (by rw [CycleSubmission.PCCertificate.selectedPC _ (by decide)]; rfl)
     (by rw [Challenge.Modexp.Submission.Proofs.Fast.CRTSliceFast.locations_map]; rfl)
     (by decide)
 def proSegBlock : Block Artifact.artifact .Osaka 8639 R5CachePrefixNew.program :=
-  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 6509 82 8639 R5CachePrefixNew.program
-    (by change 6509+82 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
+  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 6506 81 8639 R5CachePrefixNew.program
+    (by change 6506+81 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
     (by rw [CycleSubmission.PCCertificate.selectedPC _ (by decide)]; rfl)
     (by rw [Challenge.Modexp.Submission.Proofs.Fast.CRTSliceFast.locations_map]; rfl)
     (by decide)
@@ -61,38 +61,38 @@ def ctl4712Program : List Instr := [
   .push 2 8852,
    .op .JUMPI]
 def ctl4712Block : Block Artifact.artifact .Osaka 9471 ctl4712Program :=
-  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 7084 2 9471 ctl4712Program
-    (by change 7084+2 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
+  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 7079 2 9471 ctl4712Program
+    (by change 7079+2 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
     (by rw [CycleSubmission.PCCertificate.selectedPC _ (by decide)]; rfl)
     (by rw [Challenge.Modexp.Submission.Proofs.Fast.CRTSliceFast.locations_map]; rfl)
     (by decide)
 def ctl4800Program : List Instr := [
   ]
 def ctl4800Block : Block Artifact.artifact .Osaka 9550 ctl4800Program :=
-  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 7153 0 9550 ctl4800Program
-    (by change 7153+0 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
+  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 7148 0 9550 ctl4800Program
+    (by change 7148+0 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
     (by rw [CycleSubmission.PCCertificate.selectedPC _ (by decide)]; rfl)
     (by rw [Challenge.Modexp.Submission.Proofs.Fast.CRTSliceFast.locations_map]; rfl)
     (by decide)
 def ctl3433Program : List Instr := [
   ]
 def ctl3433Block : Block Artifact.artifact .Osaka 9722 ctl3433Program :=
-  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 7307 0 9722 ctl3433Program
-    (by change 7307+0 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
+  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 7302 0 9722 ctl3433Program
+    (by change 7302+0 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
     (by rw [CycleSubmission.PCCertificate.selectedPC _ (by decide)]; rfl)
     (by rw [Challenge.Modexp.Submission.Proofs.Fast.CRTSliceFast.locations_map]; rfl)
     (by decide)
 def ctl3901Program : List Instr := [
   ]
 def ctl3901Block : Block Artifact.artifact .Osaka 9845 ctl3901Program :=
-  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 7417 0 9845 ctl3901Program
-    (by change 7417+0 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
+  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 7409 0 9845 ctl3901Program
+    (by change 7409+0 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
     (by rw [CycleSubmission.PCCertificate.selectedPC _ (by decide)]; rfl)
     (by rw [Challenge.Modexp.Submission.Proofs.Fast.CRTSliceFast.locations_map]; rfl)
     (by decide)
 def normBlock : Block Artifact.artifact .Osaka 10172 ExecNorm.normProgram :=
-  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 7684 4 10172 ExecNorm.normProgram
-    (by change 7684+4 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
+  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 7676 4 10172 ExecNorm.normProgram
+    (by change 7676+4 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
     (by rw [CycleSubmission.PCCertificate.selectedPC _ (by decide)]; rfl)
     (by rw [Challenge.Modexp.Submission.Proofs.Fast.CRTSliceFast.locations_map]; rfl)
     (by decide)
@@ -100,14 +100,14 @@ def ctl5188Program : List Instr := [
   .push 2 10260,
    .op .JUMPI]
 def ctl5188Block : Block Artifact.artifact .Osaka 10176 ctl5188Program :=
-  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 7688 2 10176 ctl5188Program
-    (by change 7688+2 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
+  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 7680 2 10176 ctl5188Program
+    (by change 7680+2 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
     (by rw [CycleSubmission.PCCertificate.selectedPC _ (by decide)]; rfl)
     (by rw [Challenge.Modexp.Submission.Proofs.Fast.CRTSliceFast.locations_map]; rfl)
     (by decide)
 def blk5192Block : Block Artifact.artifact .Osaka 10180 ExecNorm.blk5192Program :=
-  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 7690 51 10180 ExecNorm.blk5192Program
-    (by change 7690+51 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
+  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 7682 51 10180 ExecNorm.blk5192Program
+    (by change 7682+51 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
     (by rw [CycleSubmission.PCCertificate.selectedPC _ (by decide)]; rfl)
     (by rw [Challenge.Modexp.Submission.Proofs.Fast.CRTSliceFast.locations_map]; rfl)
     (by decide)
@@ -115,14 +115,14 @@ def ctl5261Program : List Instr := [
   .push 2 10254,
    .op .JUMPI]
 def ctl5261Block : Block Artifact.artifact .Osaka 10236 ctl5261Program :=
-  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 7741 2 10236 ctl5261Program
-    (by change 7741+2 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
+  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 7733 2 10236 ctl5261Program
+    (by change 7733+2 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
     (by rw [CycleSubmission.PCCertificate.selectedPC _ (by decide)]; rfl)
     (by rw [Challenge.Modexp.Submission.Proofs.Fast.CRTSliceFast.locations_map]; rfl)
     (by decide)
 def blk5265Block : Block Artifact.artifact .Osaka 10240 ExecNorm.blk5265Program :=
-  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 7743 10 10240 ExecNorm.blk5265Program
-    (by change 7743+10 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
+  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 7735 10 10240 ExecNorm.blk5265Program
+    (by change 7735+10 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
     (by rw [CycleSubmission.PCCertificate.selectedPC _ (by decide)]; rfl)
     (by rw [Challenge.Modexp.Submission.Proofs.Fast.CRTSliceFast.locations_map]; rfl)
     (by decide)
@@ -130,27 +130,27 @@ def ctl5275Program : List Instr := [
   .push 2 10172,
    .op .JUMP]
 def ctl5275Block : Block Artifact.artifact .Osaka 10250 ctl5275Program :=
-  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 7753 2 10250 ctl5275Program
-    (by change 7753+2 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
+  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 7745 2 10250 ctl5275Program
+    (by change 7745+2 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
     (by rw [CycleSubmission.PCCertificate.selectedPC _ (by decide)]; rfl)
     (by rw [Challenge.Modexp.Submission.Proofs.Fast.CRTSliceFast.locations_map]; rfl)
     (by decide)
 def negBlock : Block Artifact.artifact .Osaka 10254 ExecNorm.negProgram :=
-  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 7755 6 10254 ExecNorm.negProgram
-    (by change 7755+6 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
+  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 7747 6 10254 ExecNorm.negProgram
+    (by change 7747+6 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
     (by rw [CycleSubmission.PCCertificate.selectedPC _ (by decide)]; rfl)
     (by rw [Challenge.Modexp.Submission.Proofs.Fast.CRTSliceFast.locations_map]; rfl)
     (by decide)
 def doneBlock : Block Artifact.artifact .Osaka 10260 ExecNorm.doneProgram :=
-  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 7761 11 10260 ExecNorm.doneProgram
-    (by change 7761+11 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
+  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 7753 11 10260 ExecNorm.doneProgram
+    (by change 7753+11 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
     (by rw [CycleSubmission.PCCertificate.selectedPC _ (by decide)]; rfl)
     (by rw [Challenge.Modexp.Submission.Proofs.Fast.CRTSliceFast.locations_map]; rfl)
     (by decide)
 def ctl5330Program : List Instr := OverlapFinalReturn.program5
 def ctl5330Block : Block Artifact.artifact .Osaka 10275 ctl5330Program :=
-  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 7772 3 10275 ctl5330Program
-    (by change 7772+3 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
+  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 7764 3 10275 ctl5330Program
+    (by change 7764+3 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
     (by rw [CycleSubmission.PCCertificate.selectedPC _ (by decide)]; rfl)
     (by rw [Challenge.Modexp.Submission.Proofs.Fast.CRTSliceFast.locations_map]; rfl)
     (by decide)
@@ -158,35 +158,35 @@ def ctl5464Program : List Instr := [
   .push 1 174,
    .op .JUMPI]
 def ctl5464Block : Block Artifact.artifact .Osaka 8819 ctl5464Program :=
-  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 6591 2 8819 ctl5464Program
-    (by change 6591+2 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
+  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 6587 2 8819 ctl5464Program
+    (by change 6587+2 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
     (by rw [CycleSubmission.PCCertificate.selectedPC _ (by decide)]; rfl)
     (by rw [Challenge.Modexp.Submission.Proofs.Fast.CRTSliceFast.locations_map]; rfl)
     (by decide)
 def blk5467Block : Block Artifact.artifact .Osaka 8822 R5CachedSuffix.program :=
-  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 6593 20 8822 R5CachedSuffix.program
-    (by change 6593+20 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
+  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 6589 20 8822 R5CachedSuffix.program
+    (by change 6589+20 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
     (by rw [CycleSubmission.PCCertificate.selectedPC _ (by decide)]; rfl)
     (by rw [Challenge.Modexp.Submission.Proofs.Fast.CRTSliceFast.locations_map]; rfl)
     (by decide)
 def ctl5502Program : List Instr := [
   ]
 def ctl5502Block : Block Artifact.artifact .Osaka 8852 ctl5502Program :=
-  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 6613 0 8852 ctl5502Program
-    (by change 6613+0 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
+  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 6609 0 8852 ctl5502Program
+    (by change 6609+0 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
     (by rw [CycleSubmission.PCCertificate.selectedPC _ (by decide)]; rfl)
     (by rw [Challenge.Modexp.Submission.Proofs.Fast.CRTSliceFast.locations_map]; rfl)
     (by decide)
 theorem jumpDest219 : Decode.isValidJumpDest Artifact.bytecode 174 = true :=
-  CycleSubmission.Global.Binding.jumpDest 133 (by rfl)
+  CycleSubmission.Global.Binding.jumpDest 132 (by rfl)
 theorem jumpDest4037 : Decode.isValidJumpDest Artifact.bytecode 8852 = true :=
-  CycleSubmission.Global.Binding.jumpDest 6613 (by rfl)
+  CycleSubmission.Global.Binding.jumpDest 6609 (by rfl)
 theorem jumpDest5184 : Decode.isValidJumpDest Artifact.bytecode 10172 = true :=
-  CycleSubmission.Global.Binding.jumpDest 7684 (by rfl)
+  CycleSubmission.Global.Binding.jumpDest 7676 (by rfl)
 theorem jumpDest5279 : Decode.isValidJumpDest Artifact.bytecode 10254 = true :=
-  CycleSubmission.Global.Binding.jumpDest 7755 (by rfl)
+  CycleSubmission.Global.Binding.jumpDest 7747 (by rfl)
 theorem jumpDest5285 : Decode.isValidJumpDest Artifact.bytecode 10260 = true :=
-  CycleSubmission.Global.Binding.jumpDest 7761 (by rfl)
+  CycleSubmission.Global.Binding.jumpDest 7753 (by rfl)
 theorem ctl4712_run (s : State) (c : UInt256) (rest : List UInt256) (hcap : rest.length < 1000)
     (hvalid : Decode.isValidJumpDest s.executionEnv.code 8852 = true) :
     runInstructions ctl4712Program {s with pc := UInt256.ofNat 9471,stack := c::rest} =
@@ -293,12 +293,12 @@ noncomputable def ctl5275_steps (s : State) (rest : List UInt256)
     (ctl5275_run s rest hcap (by rw [env.code]; exact jumpDest5184))
 def ctl5330_result (s : State) (rest : List UInt256) : State := OverlapFinalReturn.result5 s rest
 theorem ctl5330_run (s : State) (rest : List UInt256) (hcap : rest.length < 1000)
- (hact : 88 ≤ s.activeWords.toNat) :
+ (hact : 87 ≤ s.activeWords.toNat) :
  runInstructions ctl5330Program {s with pc := UInt256.ofNat 10275,stack := rest} =
  some (ctl5330_result s rest) := OverlapFinalReturn.run5 s rest (by omega) hact
 noncomputable def ctl5330_steps (s : State) (rest : List UInt256)
     (env : Environment Artifact.artifact .Osaka s) (hcap : rest.length < 1000)
-    (hact : 88 ≤ s.activeWords.toNat) :
+    (hact : 87 ≤ s.activeWords.toNat) :
     GasSteps {s with pc := UInt256.ofNat 10275,stack := rest} (ctl5330_result s rest) :=
   ctl5330Block.steps (s := {s with pc := UInt256.ofNat 10275,stack := rest}) (env.transfer rfl rfl) rfl
     (ctl5330_run s rest hcap hact)

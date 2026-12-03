@@ -40,47 +40,47 @@ def pushAt (index : Nat) (width : Fin 33) (value : UInt256)
   ⟨index,.push width value,hget,hwf⟩
 def zeroSizePath :
     List (Challenge.EvmProof.Stepper.Located CycleSubmission.Artifact.artifact .Osaka) :=
-  [opAt 362 (.Dup ⟨0,by decide⟩),
-   pushAt 363 2 502,
-   opAt 364 .JUMPI,
+  [opAt 361 (.Dup ⟨0,by decide⟩),
+   pushAt 362 2 502,
+   opAt 363 .JUMPI,
+   pushAt 364 0 0,
    pushAt 365 0 0,
-   pushAt 366 0 0,
-   opAt 367 .RETURN]
+   opAt 366 .RETURN]
 def wordEntryPath :
     List (Challenge.EvmProof.Stepper.Located CycleSubmission.Artifact.artifact .Osaka) :=
-  [opAt 362 (.Dup ⟨0,by decide⟩),
-   pushAt 363 2 502,
-   opAt 364 .JUMPI,
-   opAt 368 .JUMPDEST,
-   opAt 369 (.Dup ⟨2,by decide⟩),
-   pushAt 370 1 96,
-   opAt 371 .ADD,
-   opAt 372 (.Dup ⟨2,by decide⟩),
-   opAt 373 (.Dup ⟨1,by decide⟩),
-   opAt 374 .ADD,
-   pushAt 375 1 32,
-   opAt 376 (.Dup ⟨3,by decide⟩),
-   opAt 377 .GT,
-   pushAt 378 1 174,
-   opAt 379 .JUMPI,
-   pushAt 380 2 1186,
-   opAt 381 (.Dup ⟨1,by decide⟩),
-   opAt 382 (.Dup ⟨3,by decide⟩),
-   pushAt 383 1 96,
-   opAt 384 (.Dup ⟨6,by decide⟩),
-   opAt 385 (.Dup ⟨8,by decide⟩),
-   opAt 386 (.Dup ⟨10,by decide⟩),
-   pushAt 387 1 98,
-   opAt 388 .JUMP]
+  [opAt 361 (.Dup ⟨0,by decide⟩),
+   pushAt 362 2 502,
+   opAt 363 .JUMPI,
+   opAt 367 .JUMPDEST,
+   opAt 368 (.Dup ⟨2,by decide⟩),
+   pushAt 369 1 96,
+   opAt 370 .ADD,
+   opAt 371 (.Dup ⟨2,by decide⟩),
+   opAt 372 (.Dup ⟨1,by decide⟩),
+   opAt 373 .ADD,
+   pushAt 374 1 32,
+   opAt 375 (.Dup ⟨3,by decide⟩),
+   opAt 376 .GT,
+   pushAt 377 1 174,
+   opAt 378 .JUMPI,
+   pushAt 379 2 1186,
+   opAt 380 (.Dup ⟨1,by decide⟩),
+   opAt 381 (.Dup ⟨3,by decide⟩),
+   pushAt 382 1 96,
+   opAt 383 (.Dup ⟨6,by decide⟩),
+   opAt 384 (.Dup ⟨8,by decide⟩),
+   opAt 385 (.Dup ⟨10,by decide⟩),
+   pushAt 386 1 98,
+   opAt 387 .JUMP]
 def zeroSetupPath := zeroSizePath.take 5
-def zeroReturnPath := [opAt 367 .RETURN]
+def zeroReturnPath := [opAt 366 .RETURN]
 def wordJumpPath := wordEntryPath.take 3
 def wordRestPath := wordEntryPath.drop 3
 def wordCheckPath := wordRestPath.take 12
 def wordTailPath := wordRestPath.drop 12
-@[simp] theorem dispatchPCs (i : Nat) (hi : 362 ≤ i) (hii : i ≤ 388) :
+@[simp] theorem dispatchPCs (i : Nat) (hi : 361 ≤ i) (hii : i ≤ 387) :
     CycleSubmission.Artifact.artifact.instructionPC i =
-      ([494,495,498,499,500,501,502,503,504,506,507,508,509,510,512,513,514,516,517,520,521,522,524,525,526,527,529] : List Nat)[i - 362]! := by
+      ([494,495,498,499,500,501,502,503,504,506,507,508,509,510,512,513,514,516,517,520,521,522,524,525,526,527,529] : List Nat)[i - 361]! := by
   rw [Challenge.Modexp.Submission.Proofs.Bytecode.PCFast.instructionPC_eq_byteLength]
   interval_cases i <;> rfl
 @[simp] theorem activeWordsAfterUInt256_zero (s : State) (offset : Nat) :
@@ -92,10 +92,10 @@ def wordTailPath := wordRestPath.drop 12
   simp [MachineState.readPadded]
 @[simp] theorem jump1237 :
     Decode.isValidJumpDest CycleSubmission.Artifact.bytecode 502 = true :=
-  CycleSubmission.Global.Binding.jumpDest 368 (by rfl)
+  CycleSubmission.Global.Binding.jumpDest 367 (by rfl)
 @[simp] theorem jump517 :
     Decode.isValidJumpDest CycleSubmission.Artifact.bytecode 98 = true :=
-  CycleSubmission.Global.Binding.jumpDest 69 (by rfl)
+  CycleSubmission.Global.Binding.jumpDest 68 (by rfl)
 def zeroSizeFinalState (input : ByteArray) : State :=
   { Main.headerState input with
     pc := UInt256.ofNat 501

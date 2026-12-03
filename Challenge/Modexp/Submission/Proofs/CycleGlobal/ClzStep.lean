@@ -43,22 +43,22 @@ def gasStep_clz {s : State} {a : UInt256} {rest : List UInt256}
   simpa [withGas,cost] using
     StepRunning.clz (withGas s gas) a rest hop hgas hstack hcap
 /-- The estimator's `CLZ` is instruction 1940. -/
-theorem clz_index : CycleSubmission.Artifact.instructions[2055]? = some (.op .CLZ) := by
+theorem clz_index : CycleSubmission.Artifact.instructions[2054]? = some (.op .CLZ) := by
   rfl
 /-- ... at program counter 2490 (0x09c6). -/
-@[simp] theorem clz_pc : CycleSubmission.Artifact.artifact.instructionPC 2055 = 2642 := by
+@[simp] theorem clz_pc : CycleSubmission.Artifact.artifact.instructionPC 2054 = 2642 := by
   rw [CycleSubmission.PCCertificate.selectedPC _ (by decide)]
   rfl
 theorem decodedOp_clz (s : State)
     (hcode : s.executionEnv.code = CycleSubmission.Artifact.bytecode)
     (hfork : s.fork = .Osaka) (hpc : s.pc = UInt256.ofNat 2642) :
     s.decodedOp = some .CLZ := by
-  have hpcNat : s.pc.toNat = CycleSubmission.Artifact.artifact.instructionPC 2055 := by
+  have hpcNat : s.pc.toNat = CycleSubmission.Artifact.artifact.instructionPC 2054 := by
     rw [hpc,clz_pc]; decide
   have hwf : Stepper.WellFormed s.fork (.op .CLZ) := by
     rw [hfork]
     exact ⟨by decide,trivial,by decide⟩
-  exact Stepper.decodes_of_artifact CycleSubmission.Artifact.artifact s 2055 (.op .CLZ)
+  exact Stepper.decodes_of_artifact CycleSubmission.Artifact.artifact s 2054 (.op .CLZ)
     hcode hpcNat clz_index hwf
 theorem succ_2672 : (UInt256.ofNat 2642).succ = UInt256.ofNat 2643 := by
   decide

@@ -40,103 +40,103 @@ def pushAt (index : Nat) (width : Fin 33) (value : UInt256)
   ⟨index,.push width value,hget,hwf⟩
 def startPath :
     List (Challenge.EvmProof.Stepper.Located CycleSubmission.Artifact.artifact .Osaka) :=
-  [opAt 69 .JUMPDEST,
-   opAt 70 (.Dup ⟨5,by decide⟩),
-   opAt 71 .CALLDATALOAD,
-   opAt 72 (.Dup ⟨3,by decide⟩),
-   pushAt 73 1 32,
-   opAt 74 .SUB,
-   pushAt 75 1 3,
-   opAt 76 .SHL,
-   opAt 77 .SHR,
-   opAt 78 (.Dup ⟨0,by decide⟩),
-   pushAt 79 1 116,
-   opAt 80 .JUMPI]
+  [opAt 68 .JUMPDEST,
+   opAt 69 (.Dup ⟨5,by decide⟩),
+   opAt 70 .CALLDATALOAD,
+   opAt 71 (.Dup ⟨3,by decide⟩),
+   pushAt 72 1 32,
+   opAt 73 .SUB,
+   pushAt 74 1 3,
+   opAt 75 .SHL,
+   opAt 76 .SHR,
+   opAt 77 (.Dup ⟨0,by decide⟩),
+   pushAt 78 1 116,
+   opAt 79 .JUMPI]
 def zeroTailPath :
     List (Challenge.EvmProof.Stepper.Located CycleSubmission.Artifact.artifact .Osaka) :=
-  [opAt 81 (.Dup ⟨3,by decide⟩),
-   pushAt 82 0 0,
-   opAt 83 .RETURN]
+  [opAt 80 (.Dup ⟨3,by decide⟩),
+   pushAt 81 0 0,
+   opAt 82 .RETURN]
 def zeroModulusPath :
     List (Challenge.EvmProof.Stepper.Located CycleSubmission.Artifact.artifact .Osaka) :=
   startPath++zeroTailPath
 def startLoadPath := startPath.take 11
-def startJumpPath := [opAt 80 .JUMPI]
+def startJumpPath := [opAt 79 .JUMPI]
 def baseSetupPath :
     List (Challenge.EvmProof.Stepper.Located CycleSubmission.Artifact.artifact .Osaka) :=
-  [opAt 84 .JUMPDEST,
-   pushAt 85 0 0,
-   pushAt 86 0 0]
+  [opAt 83 .JUMPDEST,
+   pushAt 84 0 0,
+   pushAt 85 0 0]
 def baseGuardPath :
     List (Challenge.EvmProof.Stepper.Located CycleSubmission.Artifact.artifact .Osaka) :=
-  [opAt 87 .JUMPDEST,
-   opAt 88 (.Dup ⟨3,by decide⟩),
-   opAt 89 (.Dup ⟨1,by decide⟩),
-   opAt 90 .EQ,
-   pushAt 91 1 147,
-   opAt 92 .JUMPI]
+  [opAt 86 .JUMPDEST,
+   opAt 87 (.Dup ⟨3,by decide⟩),
+   opAt 88 (.Dup ⟨1,by decide⟩),
+   opAt 89 .EQ,
+   pushAt 90 1 147,
+   opAt 91 .JUMPI]
 def baseCallPath :
     List (Challenge.EvmProof.Stepper.Located CycleSubmission.Artifact.artifact .Osaka) :=
-  [opAt 93 (.Dup ⟨2,by decide⟩),
-   opAt 94 (.Dup ⟨1,by decide⟩),
-   opAt 95 (.Dup ⟨8,by decide⟩),
-   opAt 96 .ADD,
-   opAt 97 .CALLDATALOAD,
-   pushAt 98 0 0,
-   opAt 99 .BYTE]
+  [opAt 92 (.Dup ⟨2,by decide⟩),
+   opAt 93 (.Dup ⟨1,by decide⟩),
+   opAt 94 (.Dup ⟨8,by decide⟩),
+   opAt 95 .ADD,
+   opAt 96 .CALLDATALOAD,
+   pushAt 97 0 0,
+   opAt 98 .BYTE]
 def baseTailPath :
     List (Challenge.EvmProof.Stepper.Located CycleSubmission.Artifact.artifact .Osaka) :=
-  [opAt 100 (.Dup ⟨4,by decide⟩),
-   pushAt 101 2 256,
-   pushAt 102 1 1,
-   opAt 103 (.Swap ⟨5,by decide⟩),
-   opAt 104 .MULMOD,
-   opAt 105 .ADDMOD,
-   opAt 106 (.Swap ⟨1,by decide⟩),
-   opAt 107 .ADD,
-   pushAt 108 1 119,
-   opAt 109 .JUMP]
+  [opAt 99 (.Dup ⟨4,by decide⟩),
+   pushAt 100 2 256,
+   pushAt 101 1 1,
+   opAt 102 (.Swap ⟨5,by decide⟩),
+   opAt 103 .MULMOD,
+   opAt 104 .ADDMOD,
+   opAt 105 (.Swap ⟨1,by decide⟩),
+   opAt 106 .ADD,
+   pushAt 107 1 119,
+   opAt 108 .JUMP]
 def baseFinishTailPath :
     List (Challenge.EvmProof.Stepper.Located CycleSubmission.Artifact.artifact .Osaka) :=
-  [opAt 110 .JUMPDEST,
-   opAt 111 .POP,
-   opAt 112 (.Dup ⟨1,by decide⟩),
-   pushAt 113 0 0,
-   opAt 114 .ISZERO,
-   opAt 115 .LT,
-   pushAt 116 0 0]
+  [opAt 109 .JUMPDEST,
+   opAt 110 .POP,
+   opAt 111 (.Dup ⟨1,by decide⟩),
+   pushAt 112 0 0,
+   opAt 113 .ISZERO,
+   opAt 114 .LT,
+   pushAt 115 0 0]
 def expGuardPath :
     List (Challenge.EvmProof.Stepper.Located CycleSubmission.Artifact.artifact .Osaka) :=
-  [opAt 117 .JUMPDEST,
-   opAt 118 (.Dup ⟨5,by decide⟩),
-   opAt 119 (.Dup ⟨1,by decide⟩),
-   opAt 120 .EQ,
-   pushAt 121 2 10447,
-   opAt 122 .JUMPI]
+  [opAt 116 .JUMPDEST,
+   opAt 117 (.Dup ⟨5,by decide⟩),
+   opAt 118 (.Dup ⟨1,by decide⟩),
+   opAt 119 .EQ,
+   pushAt 120 2 10447,
+   opAt 121 .JUMPI]
 def expLoadPath :
     List (Challenge.EvmProof.Stepper.Located CycleSubmission.Artifact.artifact .Osaka) :=
-  [opAt 123 (.Dup ⟨0,by decide⟩),
-   opAt 124 (.Dup ⟨9,by decide⟩),
-   opAt 125 .ADD,
-   opAt 126 (.Dup ⟨0,by decide⟩),
-   opAt 127 .CALLDATALOAD,
-   pushAt 128 0 0,
-   opAt 129 .BYTE,
-   pushAt 130 0 0]
+  [opAt 122 (.Dup ⟨0,by decide⟩),
+   opAt 123 (.Dup ⟨9,by decide⟩),
+   opAt 124 .ADD,
+   opAt 125 (.Dup ⟨0,by decide⟩),
+   opAt 126 .CALLDATALOAD,
+   pushAt 127 0 0,
+   opAt 128 .BYTE,
+   pushAt 129 0 0]
 def bitJumpPath :
     List (Challenge.EvmProof.Stepper.Located CycleSubmission.Artifact.artifact .Osaka) :=
-  [opAt 132 .JUMP]
+  [opAt 131 .JUMP]
 def bitHeadPath :
     List (Challenge.EvmProof.Stepper.Located CycleSubmission.Artifact.artifact .Osaka) :=
-  [opAt 7912 .JUMPDEST,
-   pushAt 7913 1 1,
-   opAt 7914 (.Dup ⟨6,by decide⟩),
-   opAt 7915 .SUB]
+  [opAt 7903 .JUMPDEST,
+   pushAt 7904 1 1,
+   opAt 7905 (.Dup ⟨6,by decide⟩),
+   opAt 7906 .SUB]
 def bitExitPath :
     List (Challenge.EvmProof.Stepper.Located CycleSubmission.Artifact.artifact .Osaka) :=
-  [opAt 7944 .POP,
-   pushAt 7945 2 10437,
-   opAt 7946 .JUMP]
+  [opAt 7935 .POP,
+   pushAt 7936 2 10437,
+   opAt 7937 .JUMP]
 def bitPC (j : Nat) : Nat :=
   match j with
   | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 => 10468
@@ -272,7 +272,7 @@ def bitHeadState (input : ByteArray) (outer : Nat) (byte offset : UInt256)
     ([UInt256.ofNat 0,byte,offset,UInt256.ofNat outer,acc,base,
       UInt256.ofNat (modulusValue input)]++bitTail input)
 theorem jump3695 : Decode.isValidJumpDest CycleSubmission.Artifact.bytecode 10463 = true :=
-  CycleSubmission.Global.Binding.jumpDest 7912 (by rfl)
+  CycleSubmission.Global.Binding.jumpDest 7903 (by rfl)
 def gasSteps_bitEntry (input : ByteArray) (outer : Nat)
     (byte offset acc base : UInt256) :
     Challenge.EvmProof.GasSteps (bitLoopState input outer 0 byte offset acc base)
@@ -365,49 +365,49 @@ theorem baseAfter_correct (input : ByteArray) (count : Nat)
       rw [baseAfter,ih (by omega)]
       exact baseStep_spec input count (modulusValue input)
         rfl hmodpos hmodlt (by omega)
-@[simp] theorem startPCs (i : Nat) (hi : 69 ≤ i) (hii : i ≤ 83) :
+@[simp] theorem startPCs (i : Nat) (hi : 68 ≤ i) (hii : i ≤ 82) :
     CycleSubmission.Artifact.artifact.instructionPC i =
-      ([98,99,100,101,102,104,105,107,108,109,110,112,113,114,115] : List Nat)[i - 69]! := by
+      ([98,99,100,101,102,104,105,107,108,109,110,112,113,114,115] : List Nat)[i - 68]! := by
   rw [Challenge.Modexp.Submission.Proofs.Bytecode.PCFast.instructionPC_eq_byteLength]
   interval_cases i <;> rfl
 @[simp] private theorem jump538 :
     Decode.isValidJumpDest CycleSubmission.Artifact.bytecode 116 = true :=
-  CycleSubmission.Global.Binding.jumpDest 84 (by rfl)
-@[simp] theorem wordPCs (i : Nat) (hi : 84 ≤ i) (hii : i ≤ 109) :
+  CycleSubmission.Global.Binding.jumpDest 83 (by rfl)
+@[simp] theorem wordPCs (i : Nat) (hi : 83 ≤ i) (hii : i ≤ 108) :
     CycleSubmission.Artifact.artifact.instructionPC i =
-      ([116,117,118,119,120,121,122,123,125,126,127,128,129,130,131,132,133,134,137,139,140,141,142,143,144,146] : List Nat)[i - 84]! := by
+      ([116,117,118,119,120,121,122,123,125,126,127,128,129,130,131,132,133,134,137,139,140,141,142,143,144,146] : List Nat)[i - 83]! := by
   rw [Challenge.Modexp.Submission.Proofs.Bytecode.PCFast.instructionPC_eq_byteLength]
   interval_cases i <;> rfl
 @[simp] theorem jump582 :
     Decode.isValidJumpDest CycleSubmission.Artifact.bytecode 147 = true :=
-  CycleSubmission.Global.Binding.jumpDest 110 (by rfl)
+  CycleSubmission.Global.Binding.jumpDest 109 (by rfl)
 @[simp] theorem jump541 :
     Decode.isValidJumpDest CycleSubmission.Artifact.bytecode 119 = true :=
-  CycleSubmission.Global.Binding.jumpDest 87 (by rfl)
-@[simp] theorem baseFinishPCs (i : Nat) (hi : 110 ≤ i) (hii : i ≤ 116) :
+  CycleSubmission.Global.Binding.jumpDest 86 (by rfl)
+@[simp] theorem baseFinishPCs (i : Nat) (hi : 109 ≤ i) (hii : i ≤ 115) :
     CycleSubmission.Artifact.artifact.instructionPC i =
-      ([147,148,149,150,151,152,153] : List Nat)[i - 110]! := by
+      ([147,148,149,150,151,152,153] : List Nat)[i - 109]! := by
   rw [Challenge.Modexp.Submission.Proofs.Bytecode.PCFast.instructionPC_eq_byteLength]
   interval_cases i <;> rfl
-@[simp] theorem expPCs (i : Nat) (hi : 117 ≤ i) (hii : i ≤ 132) :
+@[simp] theorem expPCs (i : Nat) (hi : 116 ≤ i) (hii : i ≤ 131) :
     CycleSubmission.Artifact.artifact.instructionPC i =
-      ([154,155,156,157,158,161,162,163,164,165,166,167,168,169,170,173] : List Nat)[i - 117]! := by
+      ([154,155,156,157,158,161,162,163,164,165,166,167,168,169,170,173] : List Nat)[i - 116]! := by
   rw [Challenge.Modexp.Submission.Proofs.Bytecode.PCFast.instructionPC_eq_byteLength]
   interval_cases i <;> rfl
-@[simp] theorem expTailPCs (i : Nat) (hi : 7890 ≤ i) (hii : i ≤ 7897) :
+@[simp] theorem expTailPCs (i : Nat) (hi : 7881 ≤ i) (hii : i ≤ 7888) :
     CycleSubmission.Artifact.artifact.instructionPC i =
-      ([10437,10438,10439,10440,10441,10443,10444,10446] : List Nat)[i - 7890]! := by
+      ([10437,10438,10439,10440,10441,10443,10444,10446] : List Nat)[i - 7881]! := by
   rw [Challenge.Modexp.Submission.Proofs.Bytecode.PCFast.instructionPC_eq_byteLength]
   interval_cases i <;> rfl
 @[simp] theorem jump669 :
     Decode.isValidJumpDest CycleSubmission.Artifact.bytecode 10447 = true :=
-  CycleSubmission.Global.Binding.jumpDest 7898 (by rfl)
+  CycleSubmission.Global.Binding.jumpDest 7889 (by rfl)
 @[simp] theorem jump655 :
     Decode.isValidJumpDest CycleSubmission.Artifact.bytecode 10437 = true :=
-  CycleSubmission.Global.Binding.jumpDest 7890 (by rfl)
+  CycleSubmission.Global.Binding.jumpDest 7881 (by rfl)
 @[simp] theorem jump589 :
     Decode.isValidJumpDest CycleSubmission.Artifact.bytecode 154 = true :=
-  CycleSubmission.Global.Binding.jumpDest 117 (by rfl)
+  CycleSubmission.Global.Binding.jumpDest 116 (by rfl)
 set_option linter.unusedSimpArgs false in
 theorem run_startLoad (input : ByteArray) (hvalid : ValidInput input)
     (hmsize : 0 < modulusSize input) (hword : modulusSize input ≤ 32) :
