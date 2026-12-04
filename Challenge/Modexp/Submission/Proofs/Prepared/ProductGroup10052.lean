@@ -81,6 +81,13 @@ def oldModel (s : State) (carry w0 w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13 w1
   let v58 : W := UInt256.mulMod v57 (N 2048) w13
   let v59 : ByteArray := MachineState.writeBytes v42 (Data.Bytes.natToBytesPadded v55.toNat 32) 160
   {s with pc := N 8397,memory := v59,stack := w19::w7::w8::v23::w10::w11::w12::w13::w14::w15::w16::w17::w18::v58::rest}
+private theorem prodSubAddSwap (a b p : EvmSemantics.UInt256) : (p - b) + a = p + (a - b) := by
+  apply Challenge.EvmProof.Word.word_ext
+  rw [Challenge.EvmProof.Word.word_toNat_add, Challenge.EvmProof.Word.word_toNat_add, Challenge.EvmProof.Word.word_toNat_sub, Challenge.EvmProof.Word.word_toNat_sub]
+  have ha : a.toNat < 2^256 := a.val.isLt
+  have hb : b.toNat < 2^256 := b.val.isLt
+  have hp : p.toNat < 2^256 := p.val.isLt
+  omega
 def newpart0Program : List Instr :=
   [
   .op .MUL,
@@ -98,7 +105,7 @@ def newpart0Model (s : State) (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14
   let v3 : W := v2 + x5
   {s with pc := N 8243,memory := s.memory,stack := x15::x10::v1::v3::x7::x8::x9::x10::x11::x12::x13::x14::x15::x16::x17::x18::x19::x20::rest}
 theorem newpart0_run (s : State) (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 : W) (rest : List W)
-    (hcap : rest.length ≤ 960) (hact : 88 ≤ s.activeWords.toNat) :
+    (hcap : rest.length ≤ 960) (hact : 87 ≤ s.activeWords.toNat) :
     runInstructions newpart0Program {s with pc := N 8235,stack := x0::x1::x2::x3::x4::x5::x6::x7::x8::x9::x10::x11::x12::x13::x14::x15::x16::x17::x18::x19::x20::rest} =
       some (newpart0Model s x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 rest) := by
   have hz : ({val := 0} : W) = N 0 := rfl
@@ -122,7 +129,7 @@ def newpart1Model (s : State) (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14
   let v3 : W := v2 + v1
   {s with pc := N 8251,memory := s.memory,stack := x5::x15::v3::x3::x4::x5::x6::x7::x8::x9::x10::x11::x12::x13::x14::x15::x16::x17::rest}
 theorem newpart1_run (s : State) (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 : W) (rest : List W)
-    (hcap : rest.length ≤ 960) (hact : 88 ≤ s.activeWords.toNat) :
+    (hcap : rest.length ≤ 960) (hact : 87 ≤ s.activeWords.toNat) :
     runInstructions newpart1Program {s with pc := N 8243,stack := x0::x1::x2::x3::x4::x5::x6::x7::x8::x9::x10::x11::x12::x13::x14::x15::x16::x17::rest} =
       some (newpart1Model s x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 rest) := by
   have hz : ({val := 0} : W) = N 0 := rfl
@@ -146,7 +153,7 @@ def newpart2Model (s : State) (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14
   let v3 : W := v2 + x3
   {s with pc := N 8259,memory := s.memory,stack := v3::v1::x4::x5::x6::x7::x8::x9::x10::x11::x12::x13::x14::x15::x16::x17::rest}
 theorem newpart2_run (s : State) (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 : W) (rest : List W)
-    (hcap : rest.length ≤ 960) (hact : 88 ≤ s.activeWords.toNat) :
+    (hcap : rest.length ≤ 960) (hact : 87 ≤ s.activeWords.toNat) :
     runInstructions newpart2Program {s with pc := N 8251,stack := x0::x1::x2::x3::x4::x5::x6::x7::x8::x9::x10::x11::x12::x13::x14::x15::x16::x17::rest} =
       some (newpart2Model s x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 rest) := by
   have hz : ({val := 0} : W) = N 0 := rfl
@@ -168,7 +175,7 @@ def newpart3Model (s : State) (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14
   let v1 : W := v0 + x0
   {s with pc := N 8267,memory := s.memory,stack := x3::x13::x9::v1::x1::x2::x3::x4::x5::x6::x7::x8::x9::x10::x11::x12::x13::x14::x15::rest}
 theorem newpart3_run (s : State) (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 : W) (rest : List W)
-    (hcap : rest.length ≤ 960) (hact : 88 ≤ s.activeWords.toNat) :
+    (hcap : rest.length ≤ 960) (hact : 87 ≤ s.activeWords.toNat) :
     runInstructions newpart3Program {s with pc := N 8259,stack := x0::x1::x2::x3::x4::x5::x6::x7::x8::x9::x10::x11::x12::x13::x14::x15::rest} =
       some (newpart3Model s x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 rest) := by
   have hz : ({val := 0} : W) = N 0 := rfl
@@ -179,8 +186,9 @@ def newpart4Program : List Instr :=
   [
   .op .MULMOD,
    .op .ADD,
-   .op (.Swap sA0),
-   .op (.Dup dA12),
+   .op (.Dup dA9),
+   .op (.Swap sA1),
+   .op (.Dup dA13),
    .op .AND,
    .op (.Dup dA0),
    .push 1 96,
@@ -190,44 +198,42 @@ def newpart4Model (s : State) (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14
   let v1 : W := v0 + x3
   let v2 : W := UInt256.land x15 x4
   let v3 : ByteArray := MachineState.writeBytes s.memory (Data.Bytes.natToBytesPadded v2.toNat 32) 96
-  {s with pc := N 8276,memory := v3,stack := v2::v1::x5::x6::x7::x8::x9::x10::x11::x12::x13::x14::x15::x16::x17::x18::rest}
+  {s with pc := N 8277,memory := v3,stack := v2::v1::x12::x5::x6::x7::x8::x9::x10::x11::x12::x13::x14::x15::x16::x17::x18::rest}
 theorem newpart4_run (s : State) (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 : W) (rest : List W)
-    (hcap : rest.length ≤ 960) (hact : 88 ≤ s.activeWords.toNat) :
+    (hcap : rest.length ≤ 960) (hact : 87 ≤ s.activeWords.toNat) :
     runInstructions newpart4Program {s with pc := N 8267,stack := x0::x1::x2::x3::x4::x5::x6::x7::x8::x9::x10::x11::x12::x13::x14::x15::x16::x17::x18::rest} =
       some (newpart4Model s x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 rest) := by
   have hz : ({val := 0} : W) = N 0 := rfl
   have hzn : ({val := 0} : W).toNat = 0 := rfl
-  have capacity (j : Nat) (hj : j ≤ 19) : rest.length + j < 1024 := by omega
+  have capacity (j : Nat) (hj : j ≤ 63) : rest.length + j < 1024 := by omega
   have ha96 : (96 : W).toNat = 96 := rfl
   have hf96 := Monpro.activeWords_fix s 96 32 (by decide) (by norm_num) hact
   simp [hz,hzn,newpart4Program,newpart4Model,runInstructions,runInstr,List.exchange,succ_ofNat_mod,ofNat_add_mod,Nat.add_assoc,State.activeWordsAfterUInt256,literal_eq_ofNat,capacity,ha96,hf96]
 def newpart5Program : List Instr :=
   [
-  .op (.Dup dA9),
-   .op (.Swap sA1),
+  .op (.Dup dA2),
    .op .SUB,
-   .op (.Dup dA1),
    .op .ADD,
-   .push 2 2048,
+   .push 3 2048,
    .op .MULMOD,
    .push 2 2048,
    .op .MLOAD]
-def newpart5Model (s : State) (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 : W) (rest : List W) : State :=
+def newpart5Model (s : State) (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 : W) (rest : List W) : State :=
   let v0 : W := x1 - x0
-  let v1 : W := x9 + v0
-  let v2 : W := UInt256.mulMod (N 2048) v1 x9
+  let v1 : W := x2 + v0
+  let v2 : W := UInt256.mulMod (N 2048) v1 x2
   let v3 : W := MachineState.readWord s.memory 2048
-  {s with pc := N 8289,memory := s.memory,stack := v3::v2::x2::x3::x4::x5::x6::x7::x8::x9::x10::x11::x12::x13::x14::x15::rest}
-theorem newpart5_run (s : State) (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 : W) (rest : List W)
-    (hcap : rest.length ≤ 960) (hact : 88 ≤ s.activeWords.toNat) :
-    runInstructions newpart5Program {s with pc := N 8276,stack := x0::x1::x2::x3::x4::x5::x6::x7::x8::x9::x10::x11::x12::x13::x14::x15::rest} =
-      some (newpart5Model s x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 rest) := by
+  {s with pc := N 8289,memory := s.memory,stack := v3::v2::x3::x4::x5::x6::x7::x8::x9::x10::x11::x12::x13::x14::x15::x16::rest}
+theorem newpart5_run (s : State) (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 : W) (rest : List W)
+    (hcap : rest.length ≤ 960) (hact : 87 ≤ s.activeWords.toNat) :
+    runInstructions newpart5Program {s with pc := N 8277,stack := x0::x1::x2::x3::x4::x5::x6::x7::x8::x9::x10::x11::x12::x13::x14::x15::x16::rest} =
+      some (newpart5Model s x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 rest) := by
   have hz : ({val := 0} : W) = N 0 := rfl
   have hzn : ({val := 0} : W).toNat = 0 := rfl
-  have capacity (j : Nat) (hj : j ≤ 17) : rest.length + j < 1024 := by omega
+  have capacity (j : Nat) (hj : j ≤ 63) : rest.length + j < 1024 := by omega
   have ha2048 : (2048 : W).toNat = 2048 := rfl
   have hf2048 := Monpro.activeWords_fix s 2048 32 (by decide) (by norm_num) hact
-  simp [hz,hzn,newpart5Program,newpart5Model,runInstructions,runInstr,List.exchange,succ_ofNat_mod,ofNat_add_mod,Nat.add_assoc,State.activeWordsAfterUInt256,literal_eq_ofNat,capacity,ha2048,hf2048]
+  simp [hz,hzn,newpart5Program,newpart5Model,runInstructions,runInstr,List.exchange,succ_ofNat_mod,ofNat_add_mod,Nat.add_assoc,State.activeWordsAfterUInt256,literal_eq_ofNat,capacity,ha2048,hf2048,prodSubAddSwap]
 def newpart6Program : List Instr :=
   [
   .push 1 160,
@@ -243,7 +249,7 @@ def newpart6Model (s : State) (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14
   let v1 : W := UInt256.mulMod x0 v0 x9
   {s with pc := N 8298,memory := s.memory,stack := v0::x0::x1::x2::x3::x4::v1::x6::x7::x8::x9::x10::x11::x12::x13::x14::x15::rest}
 theorem newpart6_run (s : State) (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 : W) (rest : List W)
-    (hcap : rest.length ≤ 960) (hact : 88 ≤ s.activeWords.toNat) :
+    (hcap : rest.length ≤ 960) (hact : 87 ≤ s.activeWords.toNat) :
     runInstructions newpart6Program {s with pc := N 8289,stack := x0::x1::x2::x3::x4::x5::x6::x7::x8::x9::x10::x11::x12::x13::x14::x15::rest} =
       some (newpart6Model s x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 rest) := by
   have hz : ({val := 0} : W) = N 0 := rfl
@@ -268,7 +274,7 @@ def newpart7Model (s : State) (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14
   let v2 : W := x2 + x6
   {s with pc := N 8308,memory := s.memory,stack := x3::x10::v2::v0::x2::x3::x4::x5::v1::x7::x8::x9::x10::x11::x12::x13::x14::x15::x16::rest}
 theorem newpart7_run (s : State) (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 : W) (rest : List W)
-    (hcap : rest.length ≤ 960) (hact : 88 ≤ s.activeWords.toNat) :
+    (hcap : rest.length ≤ 960) (hact : 87 ≤ s.activeWords.toNat) :
     runInstructions newpart7Program {s with pc := N 8298,stack := x0::x1::x2::x3::x4::x5::x6::x7::x8::x9::x10::x11::x12::x13::x14::x15::x16::rest} =
       some (newpart7Model s x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 rest) := by
   have hz : ({val := 0} : W) = N 0 := rfl
@@ -294,7 +300,7 @@ def newpart8Model (s : State) (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14
   let v3 : W := MachineState.readWord s.memory 800
   {s with pc := N 8318,memory := s.memory,stack := x8::v2::v1::x5::x6::x7::v3::x9::x10::x11::x12::x13::x14::x15::x16::x17::x18::rest}
 theorem newpart8_run (s : State) (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 : W) (rest : List W)
-    (hcap : rest.length ≤ 960) (hact : 88 ≤ s.activeWords.toNat) :
+    (hcap : rest.length ≤ 960) (hact : 87 ≤ s.activeWords.toNat) :
     runInstructions newpart8Program {s with pc := N 8308,stack := x0::x1::x2::x3::x4::x5::x6::x7::x8::x9::x10::x11::x12::x13::x14::x15::x16::x17::x18::rest} =
       some (newpart8Model s x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 rest) := by
   have hz : ({val := 0} : W) = N 0 := rfl
@@ -320,7 +326,7 @@ def newpart9Model (s : State) (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14
   let v3 : W := v2 + v1
   {s with pc := N 8326,memory := s.memory,stack := x14::v3::x2::x3::x4::x5::x6::x7::x8::x9::x10::x11::x12::x13::x14::x15::x16::rest}
 theorem newpart9_run (s : State) (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 : W) (rest : List W)
-    (hcap : rest.length ≤ 960) (hact : 88 ≤ s.activeWords.toNat) :
+    (hcap : rest.length ≤ 960) (hact : 87 ≤ s.activeWords.toNat) :
     runInstructions newpart9Program {s with pc := N 8318,stack := x0::x1::x2::x3::x4::x5::x6::x7::x8::x9::x10::x11::x12::x13::x14::x15::x16::rest} =
       some (newpart9Model s x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 rest) := by
   have hz : ({val := 0} : W) = N 0 := rfl
@@ -343,7 +349,7 @@ def newpart10Model (s : State) (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x1
   let v2 : W := UInt256.mulMod x11 x12 x10
   {s with pc := N 8334,memory := s.memory,stack := v2::x2::v1::x3::x4::x5::x6::x7::x8::x9::x10::x11::x12::x13::x14::x15::x16::rest}
 theorem newpart10_run (s : State) (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 : W) (rest : List W)
-    (hcap : rest.length ≤ 960) (hact : 88 ≤ s.activeWords.toNat) :
+    (hcap : rest.length ≤ 960) (hact : 87 ≤ s.activeWords.toNat) :
     runInstructions newpart10Program {s with pc := N 8326,stack := x0::x1::x2::x3::x4::x5::x6::x7::x8::x9::x10::x11::x12::x13::x14::x15::x16::rest} =
       some (newpart10Model s x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 rest) := by
   have hz : ({val := 0} : W) = N 0 := rfl
@@ -358,71 +364,70 @@ def newpart11Program : List Instr :=
    .op (.Dup dA10),
    .op .MULMOD,
    .op .ADD,
-   .op (.Swap sA0),
-   .op (.Dup dA12)]
+   .op (.Dup dA9),
+   .op (.Swap sA1),
+   .op (.Dup dA13),
+   .op .AND,
+   .op (.Dup dA0),
+   .push 1 128,
+   .op .MSTORE]
 def newpart11Model (s : State) (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 : W) (rest : List W) : State :=
   let v0 : W := x0 + x1
   let v1 : W := UInt256.mulMod x9 x14 x10
   let v2 : W := v1 + v0
-  {s with pc := N 8342,memory := s.memory,stack := x13::x2::v2::x3::x4::x5::x6::x7::x8::x9::x10::x11::x12::x13::x14::x15::x16::rest}
+  let v3 : W := UInt256.land x13 x2
+  let v4 : ByteArray := MachineState.writeBytes s.memory (Data.Bytes.natToBytesPadded v3.toNat 32) 128
+  {s with pc := N 8348,memory := v4,stack := v3::v2::x10::x3::x4::x5::x6::x7::x8::x9::x10::x11::x12::x13::x14::x15::x16::rest}
 theorem newpart11_run (s : State) (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 : W) (rest : List W)
-    (hcap : rest.length ≤ 960) (hact : 88 ≤ s.activeWords.toNat) :
+    (hcap : rest.length ≤ 960) (hact : 87 ≤ s.activeWords.toNat) :
     runInstructions newpart11Program {s with pc := N 8334,stack := x0::x1::x2::x3::x4::x5::x6::x7::x8::x9::x10::x11::x12::x13::x14::x15::x16::rest} =
       some (newpart11Model s x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 rest) := by
   have hz : ({val := 0} : W) = N 0 := rfl
   have hzn : ({val := 0} : W).toNat = 0 := rfl
-  have capacity (j : Nat) (hj : j ≤ 19) : rest.length + j < 1024 := by omega
-  simp [hz,hzn,newpart11Program,newpart11Model,runInstructions,runInstr,List.exchange,succ_ofNat_mod,ofNat_add_mod,Nat.add_assoc,State.activeWordsAfterUInt256,literal_eq_ofNat,capacity]
+  have capacity (j : Nat) (hj : j ≤ 63) : rest.length + j < 1024 := by omega
+  have ha128 : (128 : W).toNat = 128 := rfl
+  have hf128 := Monpro.activeWords_fix s 128 32 (by decide) (by norm_num) hact
+  simp [hz,hzn,newpart11Program,newpart11Model,runInstructions,runInstr,List.exchange,succ_ofNat_mod,ofNat_add_mod,Nat.add_assoc,State.activeWordsAfterUInt256,literal_eq_ofNat,capacity,ha128,hf128]
 def newpart12Program : List Instr :=
   [
-  .op .AND,
-   .op (.Dup dA0),
-   .push 1 128,
-   .op .MSTORE,
-   .op (.Dup dA9),
-   .op (.Swap sA1),
-   .op .SUB,
-   .op (.Dup dA1)]
+  .op (.Dup dA2)]
 def newpart12Model (s : State) (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 : W) (rest : List W) : State :=
-  let v0 : W := UInt256.land x0 x1
-  let v1 : ByteArray := MachineState.writeBytes s.memory (Data.Bytes.natToBytesPadded v0.toNat 32) 128
-  let v2 : W := x2 - v0
-  {s with pc := N 8351,memory := v1,stack := x10::v2::x10::x3::x4::x5::x6::x7::x8::x9::x10::x11::x12::x13::x14::x15::x16::rest}
+  {s with pc := N 8349,memory := s.memory,stack := x2::x0::x1::x2::x3::x4::x5::x6::x7::x8::x9::x10::x11::x12::x13::x14::x15::x16::rest}
 theorem newpart12_run (s : State) (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 : W) (rest : List W)
-    (hcap : rest.length ≤ 960) (hact : 88 ≤ s.activeWords.toNat) :
-    runInstructions newpart12Program {s with pc := N 8342,stack := x0::x1::x2::x3::x4::x5::x6::x7::x8::x9::x10::x11::x12::x13::x14::x15::x16::rest} =
+    (hcap : rest.length ≤ 960) (hact : 87 ≤ s.activeWords.toNat) :
+    runInstructions newpart12Program {s with pc := N 8348,stack := x0::x1::x2::x3::x4::x5::x6::x7::x8::x9::x10::x11::x12::x13::x14::x15::x16::rest} =
       some (newpart12Model s x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 rest) := by
   have hz : ({val := 0} : W) = N 0 := rfl
   have hzn : ({val := 0} : W).toNat = 0 := rfl
-  have capacity (j : Nat) (hj : j ≤ 18) : rest.length + j < 1024 := by omega
-  have ha128 : (128 : W).toNat = 128 := rfl
-  have hf128 := Monpro.activeWords_fix s 128 32 (by decide) (by norm_num) hact
-  simp [hz,hzn,newpart12Program,newpart12Model,runInstructions,runInstr,List.exchange,succ_ofNat_mod,ofNat_add_mod,Nat.add_assoc,State.activeWordsAfterUInt256,literal_eq_ofNat,capacity,ha128,hf128]
+  have capacity (j : Nat) (hj : j ≤ 63) : rest.length + j < 1024 := by omega
+  simp [hz,hzn,newpart12Program,newpart12Model,runInstructions,runInstr,List.exchange,succ_ofNat_mod,ofNat_add_mod,Nat.add_assoc,State.activeWordsAfterUInt256,literal_eq_ofNat,capacity]
 def newpart13Program : List Instr :=
   [
-  .op .ADD,
-   .push 2 2048,
+  .op .SUB,
+   .op .ADD,
+   .push 3 2048,
    .op .MULMOD,
    .push 2 2048,
    .op .MLOAD,
    .op (.Dup dA9),
    .op (.Dup dA1),
    .op (.Dup dA4)]
-def newpart13Model (s : State) (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 : W) (rest : List W) : State :=
-  let v0 : W := x0 + x1
-  let v1 : W := UInt256.mulMod (N 2048) v0 x2
-  let v2 : W := MachineState.readWord s.memory 2048
-  {s with pc := N 8363,memory := s.memory,stack := x3::v2::x10::v2::v1::x3::x4::x5::x6::x7::x8::x9::x10::x11::x12::x13::x14::x15::x16::rest}
-theorem newpart13_run (s : State) (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 : W) (rest : List W)
-    (hcap : rest.length ≤ 960) (hact : 88 ≤ s.activeWords.toNat) :
-    runInstructions newpart13Program {s with pc := N 8351,stack := x0::x1::x2::x3::x4::x5::x6::x7::x8::x9::x10::x11::x12::x13::x14::x15::x16::rest} =
-      some (newpart13Model s x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 rest) := by
+def newpart13Model (s : State) (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 : W) (rest : List W) : State :=
+  let v0 : W := x2 - x1
+  let v1 : W := x0 + v0
+  let v2 : W := UInt256.mulMod (N 2048) v1 x3
+  let v3 : W := MachineState.readWord s.memory 2048
+  {s with pc := N 8363,memory := s.memory,stack := x4::v3::x11::v3::v2::x4::x5::x6::x7::x8::x9::x10::x11::x12::x13::x14::x15::x16::x17::rest}
+theorem newpart13_run (s : State) (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 : W) (rest : List W)
+    (hcap : rest.length ≤ 960) (hact : 87 ≤ s.activeWords.toNat) :
+    runInstructions newpart13Program {s with pc := N 8349,stack := x0::x1::x2::x3::x4::x5::x6::x7::x8::x9::x10::x11::x12::x13::x14::x15::x16::x17::rest} =
+      some (newpart13Model s x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 rest) := by
   have hz : ({val := 0} : W) = N 0 := rfl
   have hzn : ({val := 0} : W).toNat = 0 := rfl
-  have capacity (j : Nat) (hj : j ≤ 19) : rest.length + j < 1024 := by omega
+  have capacity (j : Nat) (hj : j ≤ 63) : rest.length + j < 1024 := by omega
   have ha2048 : (2048 : W).toNat = 2048 := rfl
   have hf2048 := Monpro.activeWords_fix s 2048 32 (by decide) (by norm_num) hact
-  simp [hz,hzn,newpart13Program,newpart13Model,runInstructions,runInstr,List.exchange,succ_ofNat_mod,ofNat_add_mod,Nat.add_assoc,State.activeWordsAfterUInt256,literal_eq_ofNat,capacity,ha2048,hf2048]
+  simp [hz,hzn,newpart13Program,newpart13Model,runInstructions,runInstr,List.exchange,succ_ofNat_mod,ofNat_add_mod,Nat.add_assoc,State.activeWordsAfterUInt256,literal_eq_ofNat,capacity,ha2048,hf2048,prodSubAddSwap]
 def newpart14Program : List Instr :=
   [
   .op .MULMOD,
@@ -439,7 +444,7 @@ def newpart14Model (s : State) (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x1
   let v2 : W := x5 * x3
   {s with pc := N 8371,memory := s.memory,stack := v2::v0::v1::x4::x5::x6::x7::x8::x9::x10::x11::x12::x13::x14::x15::x16::x17::x18::rest}
 theorem newpart14_run (s : State) (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 : W) (rest : List W)
-    (hcap : rest.length ≤ 960) (hact : 88 ≤ s.activeWords.toNat) :
+    (hcap : rest.length ≤ 960) (hact : 87 ≤ s.activeWords.toNat) :
     runInstructions newpart14Program {s with pc := N 8363,stack := x0::x1::x2::x3::x4::x5::x6::x7::x8::x9::x10::x11::x12::x13::x14::x15::x16::x17::x18::rest} =
       some (newpart14Model s x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 rest) := by
   have hz : ({val := 0} : W) = N 0 := rfl
@@ -463,7 +468,7 @@ def newpart15Model (s : State) (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x1
   let v3 : W := UInt256.land x14 v2
   {s with pc := N 8379,memory := s.memory,stack := v3::x1::x2::x3::x4::x5::x6::x7::x8::x9::x10::x11::x12::x13::x14::x15::x16::x17::rest}
 theorem newpart15_run (s : State) (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 : W) (rest : List W)
-    (hcap : rest.length ≤ 960) (hact : 88 ≤ s.activeWords.toNat) :
+    (hcap : rest.length ≤ 960) (hact : 87 ≤ s.activeWords.toNat) :
     runInstructions newpart15Program {s with pc := N 8371,stack := x0::x1::x2::x3::x4::x5::x6::x7::x8::x9::x10::x11::x12::x13::x14::x15::x16::x17::rest} =
       some (newpart15Model s x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 rest) := by
   have hz : ({val := 0} : W) = N 0 := rfl
@@ -487,7 +492,7 @@ def newpart16Model (s : State) (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x1
   let v3 : W := v1 - x0
   {s with pc := N 8388,memory := v2,stack := x11::v3::x4::x5::x6::x7::x8::x9::x10::x11::x12::x13::x14::x15::x16::x17::rest}
 theorem newpart16_run (s : State) (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 : W) (rest : List W)
-    (hcap : rest.length ≤ 960) (hact : 88 ≤ s.activeWords.toNat) :
+    (hcap : rest.length ≤ 960) (hact : 87 ≤ s.activeWords.toNat) :
     runInstructions newpart16Program {s with pc := N 8379,stack := x0::x1::x2::x3::x4::x5::x6::x7::x8::x9::x10::x11::x12::x13::x14::x15::x16::x17::rest} =
       some (newpart16Model s x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 rest) := by
   have hz : ({val := 0} : W) = N 0 := rfl
@@ -510,7 +515,7 @@ def newpart17Model (s : State) (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x1
   let v1 : W := UInt256.mulMod (N 2048) v0 x9
   {s with pc := N 8397,memory := s.memory,stack := x15::x3::x4::x5::x6::x7::x8::x9::x10::x11::x12::x13::x14::v1::rest}
 theorem newpart17_run (s : State) (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 : W) (rest : List W)
-    (hcap : rest.length ≤ 960) (hact : 88 ≤ s.activeWords.toNat) :
+    (hcap : rest.length ≤ 960) (hact : 87 ≤ s.activeWords.toNat) :
     runInstructions newpart17Program {s with pc := N 8388,stack := x0::x1::x2::x3::x4::x5::x6::x7::x8::x9::x10::x11::x12::x13::x14::x15::rest} =
       some (newpart17Model s x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 rest) := by
   have hz : ({val := 0} : W) = N 0 := rfl
@@ -553,18 +558,17 @@ def newProgram : List Instr :=
    .op (.Dup dA5),
    .op .MULMOD,
    .op .ADD,
-   .op (.Swap sA0),
-   .op (.Dup dA12),
+   .op (.Dup dA9),
+   .op (.Swap sA1),
+   .op (.Dup dA13),
    .op .AND,
    .op (.Dup dA0),
    .push 1 96,
    .op .MSTORE,
-   .op (.Dup dA9),
-   .op (.Swap sA1),
+   .op (.Dup dA2),
    .op .SUB,
-   .op (.Dup dA1),
    .op .ADD,
-   .push 2 2048,
+   .push 3 2048,
    .op .MULMOD,
    .push 2 2048,
    .op .MLOAD,
@@ -614,18 +618,17 @@ def newProgram : List Instr :=
    .op (.Dup dA10),
    .op .MULMOD,
    .op .ADD,
-   .op (.Swap sA0),
-   .op (.Dup dA12),
+   .op (.Dup dA9),
+   .op (.Swap sA1),
+   .op (.Dup dA13),
    .op .AND,
    .op (.Dup dA0),
    .push 1 128,
    .op .MSTORE,
-   .op (.Dup dA9),
-   .op (.Swap sA1),
+   .op (.Dup dA2),
    .op .SUB,
-   .op (.Dup dA1),
    .op .ADD,
-   .push 2 2048,
+   .push 3 2048,
    .op .MULMOD,
    .push 2 2048,
    .op .MLOAD,
@@ -726,7 +729,7 @@ def newModel (s : State) (carry w0 w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13 w1
   let v59 : W := UInt256.mulMod (N 2048) v58 w13
   {s with pc := N 8397,memory := v56,stack := w19::w7::w8::v30::w10::w11::w12::w13::w14::w15::w16::w17::w18::v59::rest}
 theorem new_run (s : State) (carry w0 w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 : W) (rest : List W)
-    (hcap : rest.length ≤ 960) (hact : 88 ≤ s.activeWords.toNat) :
+    (hcap : rest.length ≤ 960) (hact : 87 ≤ s.activeWords.toNat) :
     runInstructions newProgram {s with pc := N 8235,stack := carry::w0::w1::w2::w3::w4::w5::w6::w7::w8::w9::w10::w11::w12::w13::w14::w15::w16::w17::w18::w19::rest} =
       some (newModel s carry w0 w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 rest) := by
   let v0 : W := carry * w0
@@ -797,10 +800,10 @@ theorem new_run (s : State) (carry w0 w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13
     simpa only [newpart2Model,v8,v9,v10,v11] using newpart2_run (s) w7 w17 v7 v3 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 rest hcap hact
   have h3 : runInstructions newpart3Program {s with pc := N 8259,memory := s.memory,stack := v11::v9::w6::w7::w8::w9::w10::w11::w12::w13::w14::w15::w16::w17::w18::w19::rest} = some {s with pc := N 8267,memory := s.memory,stack := w7::w17::w13::v13::v9::w6::w7::w8::w9::w10::w11::w12::w13::w14::w15::w16::w17::w18::w19::rest} := by
     simpa only [newpart3Model,v12,v13] using newpart3_run (s) v11 v9 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 rest hcap hact
-  have h4 : runInstructions newpart4Program {s with pc := N 8267,memory := s.memory,stack := w7::w17::w13::v13::v9::w6::w7::w8::w9::w10::w11::w12::w13::w14::w15::w16::w17::w18::w19::rest} = some {s with pc := N 8276,memory := v17,stack := v16::v15::w6::w7::w8::w9::w10::w11::w12::w13::w14::w15::w16::w17::w18::w19::rest} := by
+  have h4 : runInstructions newpart4Program {s with pc := N 8267,memory := s.memory,stack := w7::w17::w13::v13::v9::w6::w7::w8::w9::w10::w11::w12::w13::w14::w15::w16::w17::w18::w19::rest} = some {s with pc := N 8277,memory := v17,stack := v16::v15::w13::w6::w7::w8::w9::w10::w11::w12::w13::w14::w15::w16::w17::w18::w19::rest} := by
     simpa only [newpart4Model,v14,v15,v16,v17] using newpart4_run (s) w7 w17 w13 v13 v9 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 rest hcap hact
-  have h5 : runInstructions newpart5Program {s with pc := N 8276,memory := v17,stack := v16::v15::w6::w7::w8::w9::w10::w11::w12::w13::w14::w15::w16::w17::w18::w19::rest} = some {s with pc := N 8289,memory := v17,stack := v21::v20::w6::w7::w8::w9::w10::w11::w12::w13::w14::w15::w16::w17::w18::w19::rest} := by
-    simpa only [newpart5Model,v18,v19,v20,v21] using newpart5_run ({s with memory := v17}) v16 v15 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 rest hcap hact
+  have h5 : runInstructions newpart5Program {s with pc := N 8277,memory := v17,stack := v16::v15::w13::w6::w7::w8::w9::w10::w11::w12::w13::w14::w15::w16::w17::w18::w19::rest} = some {s with pc := N 8289,memory := v17,stack := v21::v20::w6::w7::w8::w9::w10::w11::w12::w13::w14::w15::w16::w17::w18::w19::rest} := by
+    simpa only [newpart5Model,v18,v19,v20,v21] using newpart5_run ({s with memory := v17}) v16 v15 w13 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 rest hcap hact
   have h6 : runInstructions newpart6Program {s with pc := N 8289,memory := v17,stack := v21::v20::w6::w7::w8::w9::w10::w11::w12::w13::w14::w15::w16::w17::w18::w19::rest} = some {s with pc := N 8298,memory := v17,stack := v22::v21::v20::w6::w7::w8::v23::w10::w11::w12::w13::w14::w15::w16::w17::w18::w19::rest} := by
     simpa only [newpart6Model,v22,v23] using newpart6_run ({s with memory := v17}) v21 v20 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 rest hcap hact
   have h7 : runInstructions newpart7Program {s with pc := N 8298,memory := v17,stack := v22::v21::v20::w6::w7::w8::v23::w10::w11::w12::w13::w14::w15::w16::w17::w18::w19::rest} = some {s with pc := N 8308,memory := v17,stack := w6::w13::v26::v24::v20::w6::w7::w8::v25::w10::w11::w12::w13::w14::w15::w16::w17::w18::w19::rest} := by
@@ -811,12 +814,12 @@ theorem new_run (s : State) (carry w0 w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13
     simpa only [newpart9Model,v31,v32,v33,v34] using newpart9_run ({s with memory := v17}) v25 v29 v28 w6 w7 w8 v30 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 rest hcap hact
   have h10 : runInstructions newpart10Program {s with pc := N 8326,memory := v17,stack := w17::v34::v28::w6::w7::w8::v30::w10::w11::w12::w13::w14::w15::w16::w17::w18::w19::rest} = some {s with pc := N 8334,memory := v17,stack := v37::v28::v36::w6::w7::w8::v30::w10::w11::w12::w13::w14::w15::w16::w17::w18::w19::rest} := by
     simpa only [newpart10Model,v35,v36,v37] using newpart10_run ({s with memory := v17}) w17 v34 v28 w6 w7 w8 v30 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 rest hcap hact
-  have h11 : runInstructions newpart11Program {s with pc := N 8334,memory := v17,stack := v37::v28::v36::w6::w7::w8::v30::w10::w11::w12::w13::w14::w15::w16::w17::w18::w19::rest} = some {s with pc := N 8342,memory := v17,stack := w16::v36::v40::w6::w7::w8::v30::w10::w11::w12::w13::w14::w15::w16::w17::w18::w19::rest} := by
-    simpa only [newpart11Model,v38,v39,v40] using newpart11_run ({s with memory := v17}) v37 v28 v36 w6 w7 w8 v30 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 rest hcap hact
-  have h12 : runInstructions newpart12Program {s with pc := N 8342,memory := v17,stack := w16::v36::v40::w6::w7::w8::v30::w10::w11::w12::w13::w14::w15::w16::w17::w18::w19::rest} = some {s with pc := N 8351,memory := v42,stack := w13::v43::w13::w6::w7::w8::v30::w10::w11::w12::w13::w14::w15::w16::w17::w18::w19::rest} := by
-    simpa only [newpart12Model,v41,v42,v43] using newpart12_run ({s with memory := v17}) w16 v36 v40 w6 w7 w8 v30 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 rest hcap hact
-  have h13 : runInstructions newpart13Program {s with pc := N 8351,memory := v42,stack := w13::v43::w13::w6::w7::w8::v30::w10::w11::w12::w13::w14::w15::w16::w17::w18::w19::rest} = some {s with pc := N 8363,memory := v42,stack := w6::v46::w13::v46::v45::w6::w7::w8::v30::w10::w11::w12::w13::w14::w15::w16::w17::w18::w19::rest} := by
-    simpa only [newpart13Model,v44,v45,v46] using newpart13_run ({s with memory := v42}) w13 v43 w13 w6 w7 w8 v30 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 rest hcap hact
+  have h11 : runInstructions newpart11Program {s with pc := N 8334,memory := v17,stack := v37::v28::v36::w6::w7::w8::v30::w10::w11::w12::w13::w14::w15::w16::w17::w18::w19::rest} = some {s with pc := N 8348,memory := v42,stack := v41::v40::w13::w6::w7::w8::v30::w10::w11::w12::w13::w14::w15::w16::w17::w18::w19::rest} := by
+    simpa only [newpart11Model,v38,v39,v40,v41,v42] using newpart11_run ({s with memory := v17}) v37 v28 v36 w6 w7 w8 v30 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 rest hcap hact
+  have h12 : runInstructions newpart12Program {s with pc := N 8348,memory := v42,stack := v41::v40::w13::w6::w7::w8::v30::w10::w11::w12::w13::w14::w15::w16::w17::w18::w19::rest} = some {s with pc := N 8349,memory := v42,stack := w13::v41::v40::w13::w6::w7::w8::v30::w10::w11::w12::w13::w14::w15::w16::w17::w18::w19::rest} := by
+    simpa only [newpart12Model] using newpart12_run ({s with memory := v42}) v41 v40 w13 w6 w7 w8 v30 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 rest hcap hact
+  have h13 : runInstructions newpart13Program {s with pc := N 8349,memory := v42,stack := w13::v41::v40::w13::w6::w7::w8::v30::w10::w11::w12::w13::w14::w15::w16::w17::w18::w19::rest} = some {s with pc := N 8363,memory := v42,stack := w6::v46::w13::v46::v45::w6::w7::w8::v30::w10::w11::w12::w13::w14::w15::w16::w17::w18::w19::rest} := by
+    simpa only [newpart13Model,v43,v44,v45,v46] using newpart13_run ({s with memory := v42}) w13 v41 v40 w13 w6 w7 w8 v30 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 rest hcap hact
   have h14 : runInstructions newpart14Program {s with pc := N 8363,memory := v42,stack := w6::v46::w13::v46::v45::w6::w7::w8::v30::w10::w11::w12::w13::w14::w15::w16::w17::w18::w19::rest} = some {s with pc := N 8371,memory := v42,stack := v49::v47::v48::v45::w6::w7::w8::v30::w10::w11::w12::w13::w14::w15::w16::w17::w18::w19::rest} := by
     simpa only [newpart14Model,v47,v48,v49] using newpart14_run ({s with memory := v42}) w6 v46 w13 v46 v45 w6 w7 w8 v30 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 rest hcap hact
   have h15 : runInstructions newpart15Program {s with pc := N 8371,memory := v42,stack := v49::v47::v48::v45::w6::w7::w8::v30::w10::w11::w12::w13::w14::w15::w16::w17::w18::w19::rest} = some {s with pc := N 8379,memory := v42,stack := v53::v47::v48::v45::w6::w7::w8::v30::w10::w11::w12::w13::w14::w15::w16::w17::w18::w19::rest} := by

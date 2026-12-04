@@ -48,16 +48,16 @@ def trampoline1Path :
 /-- Second half of the compiler trampoline chain. -/
 def trampoline2Path :
     List (Challenge.EvmProof.Stepper.Located CycleSubmission.Artifact.artifact .Osaka) :=
-  [opAt 355 .JUMPDEST]
+  [opAt 354 .JUMPDEST]
 /-- Three EIP-198 header loads. -/
 def headerLoadPath :
     List (Challenge.EvmProof.Stepper.Located CycleSubmission.Artifact.artifact .Osaka) :=
-  [pushAt 356 0 0,
-   opAt 357 .CALLDATALOAD,
-   pushAt 358 1 32,
-   opAt 359 .CALLDATALOAD,
-   pushAt 360 1 64,
-   opAt 361 .CALLDATALOAD]
+  [pushAt 355 0 0,
+   opAt 356 .CALLDATALOAD,
+   pushAt 357 1 32,
+   opAt 358 .CALLDATALOAD,
+   pushAt 359 1 64,
+   opAt 360 .CALLDATALOAD]
 /-- Direct hop over the EIP-7834 checks, justified by `Correct`'s valid-input
 precondition. The last header load uses `PUSH3 64`, which frees two bytes for two `JUMPDEST`s,
 so the block falls through to 1186 with an identical stack for 2 gas (was `PUSH2 1186 ; POP`,
@@ -70,7 +70,7 @@ retained as a single audit-friendly path. -/
 def headerPath := trampoline1Path++trampoline2Path ++
   headerLoadPath++headerCheckPath
 def tramp0Path : List (Challenge.EvmProof.Stepper.Located CycleSubmission.Artifact.artifact .Osaka) := []
-def tramp7DestPath := [opAt 355 .JUMPDEST]
+def tramp7DestPath := [opAt 354 .JUMPDEST]
 def trampolineState (input : ByteArray) (pc : Nat) : State :=
   { initialState CycleSubmission.Artifact.bytecode input 0 with pc := UInt256.ofNat pc }
 /-- Gas-erased state at the public entry point. -/
@@ -119,12 +119,12 @@ theorem boundedSize_gt_1024_eq_zero {n : Nat} (h : n ≤ 1024) :
 @[simp] theorem headerPCs0 (i : Nat) (hi : i ≤ 1) :
     CycleSubmission.Artifact.artifact.instructionPC i = [0,2][i]! := by
   interval_cases i <;> decide
-@[simp] theorem headerPCs899 (i : Nat) (hi : 355 ≤ i) (hii : i ≤ 362) :
+@[simp] theorem headerPCs899 (i : Nat) (hi : 354 ≤ i) (hii : i ≤ 361) :
     CycleSubmission.Artifact.artifact.instructionPC i =
-      ([485,486,487,488,490,491,493,494] : List Nat)[i - 355]! := by
+      ([485,486,487,488,490,491,493,494] : List Nat)[i - 354]! := by
   rw [Challenge.Modexp.Submission.Proofs.Bytecode.PCFast.instructionPC_eq_byteLength]
   interval_cases i <;> rfl
 @[simp] theorem jump1196 :
     Decode.isValidJumpDest CycleSubmission.Artifact.bytecode 485 = true :=
-  CycleSubmission.Global.Binding.jumpDest 355 (by rfl)
+  CycleSubmission.Global.Binding.jumpDest 354 (by rfl)
 end CycleSubmission.Global.Main

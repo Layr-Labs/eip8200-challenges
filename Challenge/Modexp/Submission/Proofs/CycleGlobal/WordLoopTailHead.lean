@@ -14,16 +14,16 @@ open EvmSemantics.EVM
 open Word
 def bitFinishTailHeadPath :
     List (Challenge.EvmProof.Stepper.Located CycleSubmission.Artifact.artifact .Osaka) :=
-  [opAt 7890 .JUMPDEST,
-   opAt 7891 .POP,
-   opAt 7892 .POP,
-   opAt 7893 .POP]
+  [opAt 7861 .JUMPDEST,
+   opAt 7862 .POP,
+   opAt 7863 .POP,
+   opAt 7864 .POP]
 def bitFinishTailFinishPath :
     List (Challenge.EvmProof.Stepper.Located CycleSubmission.Artifact.artifact .Osaka) :=
-  [pushAt 7894 1 1,
-   opAt 7895 .ADD,
-   pushAt 7896 1 154,
-   opAt 7897 .JUMP]
+  [pushAt 7865 1 1,
+   opAt 7866 .ADD,
+   pushAt 7867 1 154,
+   opAt 7868 .JUMP]
 def bitFinishTailMidState (input : ByteArray) (outer : Nat)
     (acc base : UInt256) : State :=
   { bitLoopState input outer 8 0 0 acc base with
@@ -33,9 +33,9 @@ def bitFinishTailMidState (input : ByteArray) (outer : Nat)
       UInt256.ofNat (exponentSize input),UInt256.ofNat (modulusSize input),
       UInt256.ofNat 96,UInt256.ofNat (expOffset input),
       UInt256.ofNat (modulusOffset input),UInt256.ofNat 1186]++callerRest input }
-@[simp] private theorem exitPCs (i : Nat) (hi : 7890 ≤ i) (hii : i ≤ 7911) :
+@[simp] private theorem exitPCs (i : Nat) (hi : 7861 ≤ i) (hii : i ≤ 7882) :
     CycleSubmission.Artifact.artifact.instructionPC i =
-      ([10437,10438,10439,10440,10441,10443,10444,10446,10447,10448,10449,10450,10451,10453,10454,10456,10457,10458,10459,10460,10461,10462] : List Nat)[i - 7890]! := by
+      ([10437,10438,10439,10440,10441,10443,10444,10446,10447,10448,10449,10450,10451,10453,10454,10456,10457,10458,10459,10460,10461,10462] : List Nat)[i - 7861]! := by
   rw [Challenge.Modexp.Submission.Proofs.Bytecode.PCFast.instructionPC_eq_byteLength]
   interval_cases i <;> rfl
 set_option linter.unusedSimpArgs false in

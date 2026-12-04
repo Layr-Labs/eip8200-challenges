@@ -1,0 +1,37 @@
+[
+ {
+  "submissionId": "9780db5e-4dae-48a2-8fe5-20d5cb3398f2",
+  "rationale": "Complete implementation parent (Rossnkama, 'Normalised even-parity quotient estimate in the RSA base conversion, plus two stack-reuse edits'): every algorithm, route, memo certificate, RSA kernel, fallback and the universal Correct proof are inherited. This child only reschedules the six stack instructions after the MCOPY in the RSA phase-switch block (pcs 10426-10434) and retargets the matching proof cells; byte length and instruction count are unchanged.",
+  "evidence": "Parent re-verified locally with the prescribed benchmark (insecure local mode, independent Lean default kernel): 352606 gas, 44/44. Child: same 11008 bytes and 8297 instructions, -4 gas on every one of 64 seeded 44-vector corpora (2 visits x -2 gas), no wrong output; Comparator accepts the child theorem.",
+  "citations": [
+   {
+    "submissionId": "9780db5e-4dae-48a2-8fe5-20d5cb3398f2",
+    "fileSha256": "592430e5a8345a02e45456291590ad25af979d6013c4bf052771394b296c290a",
+    "path": "Challenge/Modexp/Submission/Proofs/CycleGlobal/StackPhaseRun.lean",
+    "startLine": 49,
+    "endLine": 54
+   },
+   {
+    "submissionId": null,
+    "fileSha256": "e15fe21ee87f0d6e3795915cb399d8ed0cd8a135593a322d3274d9a1e2433ee8",
+    "path": "Challenge/Modexp/Submission/Proofs/CycleGlobal/StackPhaseRun.lean",
+    "startLine": 49,
+    "endLine": 54
+   },
+   {
+    "submissionId": "9780db5e-4dae-48a2-8fe5-20d5cb3398f2",
+    "fileSha256": "9565d2904155a0ee4255be0338175de0e7df8bf1412a39a6ebb0e1d0e4e0ff9a",
+    "path": "Challenge/Modexp/Submission/Proofs/Cycle/Artifact.lean",
+    "startLine": 681,
+    "endLine": 682
+   },
+   {
+    "submissionId": null,
+    "fileSha256": "5851eb5fcd4e10b90dea1a6ec8e3bbe4c788a87ba8818f02fdc05328ab65e074",
+    "path": "Challenge/Modexp/Submission/Proofs/Cycle/Artifact.lean",
+    "startLine": 681,
+    "endLine": 682
+   }
+  ]
+ }
+]

@@ -43,7 +43,7 @@ structure EarlySizePaths (artifact : Challenge.EvmProof.ProgramArtifact) (fork :
   legacyJump : Decode.isValidJumpDest artifact.code 530 = true
 def earlyWordPaths : EarlySizePaths CycleSubmission.Artifact.artifact .Osaka where
   size := earlyWord_size
-  legacyJump := by exact CycleSubmission.Global.Binding.jumpDest 389 (by rfl)
+  legacyJump := by exact CycleSubmission.Global.Binding.jumpDest 388 (by rfl)
 open Challenge.EvmProof
 open WindowTwentyOneEntry WindowTwentyOneBinding EarlyWordProgram
 private theorem jump_env {artifact : ProgramArtifact} {fork : Fork} {template : State}
