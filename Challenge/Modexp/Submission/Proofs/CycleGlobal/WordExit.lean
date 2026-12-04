@@ -43,8 +43,8 @@ def expFinishTailProgram : List Instr :=
    .push 0 0,
    .op .RETURN]
 def expFinishTailBlock : Block CycleSubmission.Artifact.artifact .Osaka 10447 expFinishTailProgram :=
-  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 7898 14 10447 expFinishTailProgram
-    (by change 7898+14 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
+  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 7874 14 10447 expFinishTailProgram
+    (by change 7874+14 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
     (by rw [Challenge.Modexp.Submission.Proofs.Bytecode.PCFast.instructionPC_eq_byteLength]; rfl)
     (by rw [Challenge.Modexp.Submission.Proofs.Fast.CRTSliceFast.locations_map]; rfl)
     (by decide)
@@ -77,8 +77,8 @@ def wordFinalState (input : ByteArray) (acc base : UInt256) : State :=
 @[simp] private theorem jump669 :
     Decode.isValidJumpDest CycleSubmission.Artifact.bytecode 10447 = true := Word.jump669
 def expFinishGuardBlock : Block CycleSubmission.Artifact.artifact .Osaka 154 WordExitGuard.program :=
-  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 117 6 154 WordExitGuard.program
-    (by change 117+6 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
+  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 116 6 154 WordExitGuard.program
+    (by change 116+6 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
     (by rw [Challenge.Modexp.Submission.Proofs.Bytecode.PCFast.instructionPC_eq_byteLength]; rfl)
     (by rw [Challenge.Modexp.Submission.Proofs.Fast.CRTSliceFast.locations_map]; rfl)
     (by decide)

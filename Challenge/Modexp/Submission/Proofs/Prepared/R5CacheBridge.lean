@@ -29,10 +29,12 @@ theorem stage3_embedding (s : State) (w0 w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 
       inject 9038 16 cached (NextR5Columns.stage3Model s w0 w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 rest) := by
   simp [inject,R5LimbCacheRaw.stage3Model,NextR5Columns.stage3Model,hcache]
 theorem stage4_embedding (s : State) (w0 w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 w16 cached : UInt256) (rest : List UInt256)
-    (hcache : MachineState.readWord s.memory 160 = cached) :
+    (hcache : MachineState.readWord s.memory 160 = cached) (hinv : MachineState.readWord s.memory 192 = w15) :
     R5LimbCacheRaw.stage4Model s w0 w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 cached w16 rest =
       inject 9128 16 cached (NextR5Columns.stage4Model s w0 w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 w16 rest) := by
-  simp [inject,R5LimbCacheRaw.stage4Model,NextR5Columns.stage4Model,hcache]
+  simp only [inject,R5LimbCacheRaw.stage4Model,NextR5Columns.stage4Model,hcache,hinv,List.take,List.drop,List.cons_append,List.nil_append,
+    CycleSubmission.Prepared.Arithmetic.addA,CycleSubmission.Prepared.Arithmetic.addL,CycleSubmission.Prepared.Arithmetic.addC,
+    CycleSubmission.Prepared.Arithmetic.mulC,CycleSubmission.Prepared.Arithmetic.mmC]
 theorem stage5_embedding (s : State) (w0 w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 w16 cached : UInt256) (rest : List UInt256)
     (hcache : MachineState.readWord s.memory 160 = cached) :
     R5LimbCacheRaw.stage5Model s w0 w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 cached w16 rest =

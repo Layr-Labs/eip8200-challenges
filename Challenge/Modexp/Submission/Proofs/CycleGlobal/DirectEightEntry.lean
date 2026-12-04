@@ -10,26 +10,26 @@ open Challenge.Modexp.Submission.Proofs
 open Challenge.Modexp.Submission.Proofs.Bytecode WindowTwentyOneBinding WindowNibbleKernel
 open Challenge.Modexp.Submission.Proofs.Fast
 def guardBlock : Block CycleSubmission.Artifact.artifact .Osaka 3305 DirectEightRaw.guardProgram :=
- WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 2547 9 3305 DirectEightRaw.guardProgram
-  (by change 2547+9 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
+ WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 2546 9 3305 DirectEightRaw.guardProgram
+  (by change 2546+9 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
   (by rw [CycleSubmission.PCCertificate.selectedPC _ (by decide)]; rfl)
   (by rw [Challenge.Modexp.Submission.Proofs.Fast.CRTSliceFast.locations_map]; rfl)
   (by decide)
 def finishBlock : Block CycleSubmission.Artifact.artifact .Osaka 3318 DirectEightRaw.finishProgram :=
- WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 2556 11 3318 DirectEightRaw.finishProgram
-  (by change 2556+11 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
+ WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 2555 10 3318 DirectEightRaw.finishProgram
+  (by change 2555+10 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
   (by rw [CycleSubmission.PCCertificate.selectedPC _ (by decide)]; rfl)
   (by rw [Challenge.Modexp.Submission.Proofs.Fast.CRTSliceFast.locations_map]; rfl)
   (by decide)
 theorem jumpDestBail : Decode.isValidJumpDest CycleSubmission.Artifact.bytecode 174 = true := by
- have h := CycleSubmission.Global.Binding.jumpDest 133 (by rw [CycleSubmission.Artifact.instruction_get]; rfl)
- have hp : CycleSubmission.Artifact.artifact.instructionPC 133 = 174 := by
+ have h := CycleSubmission.Global.Binding.jumpDest 132 (by rw [CycleSubmission.Artifact.instruction_get]; rfl)
+ have hp : CycleSubmission.Artifact.artifact.instructionPC 132 = 174 := by
   rw [CycleSubmission.PCCertificate.selectedPC _ (by decide)]; decide
  simpa only [hp] using h
 def bailState (s : State) (mem : ByteArray) (bsize esize k : Nat) : State :=
  DirectEightRaw.state s mem 174 (UInt256.ofNat (k-1)) (UInt256.ofNat 256) bsize esize
 def hit (s : State) (mem : ByteArray) (bsize esize k : Nat) (hk : 1 ≤ k) (hk16 : k ≤ 16)
- (hact : 88 ≤ s.activeWords.toNat) (env : Environment CycleSubmission.Artifact.artifact .Osaka s)
+ (hact : 87 ≤ s.activeWords.toNat) (env : Environment CycleSubmission.Artifact.artifact .Osaka s)
  (hg : (DirectEightRaw.guardWord mem).toNat ≠ 0) :
  GasSteps (SlimFrames.special s mem 8 bsize esize 256 k)
  (DirectEightRaw.entered s mem (UInt256.ofNat (k-1)) (UInt256.ofNat 256) bsize esize) := by
@@ -44,7 +44,7 @@ def hit (s : State) (mem : ByteArray) (bsize esize k : Nat) (hk : 1 ≤ k) (hk16
   (env.transfer rfl rfl) rfl (DirectEightRaw.run_finish s mem _ bsize esize hact)
  exact (gc.trans gg).trans gf
 def miss (s : State) (mem : ByteArray) (bsize esize k : Nat) (hk : 1 ≤ k) (hk16 : k ≤ 16)
- (hact : 88 ≤ s.activeWords.toNat) (env : Environment CycleSubmission.Artifact.artifact .Osaka s)
+ (hact : 87 ≤ s.activeWords.toNat) (env : Environment CycleSubmission.Artifact.artifact .Osaka s)
  (hg : (DirectEightRaw.guardWord mem).toNat = 0) :
  GasSteps (SlimFrames.special s mem 8 bsize esize 256 k) (bailState s mem bsize esize k) := by
  have gc := DirectR5Entry.classify8 s mem k hk hk16

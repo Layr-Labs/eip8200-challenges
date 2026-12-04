@@ -24,20 +24,20 @@ consumes `msize` and lands on the zero-exponent test appended at pc 3425 with an
 empty stack. -/
 def blk1341 :
     List (Challenge.EvmProof.Stepper.Located CycleSubmission.Artifact.artifact .Osaka) :=
-  [opAt 7806 .JUMPDEST,
-   opAt 7807 (.Dup ⟨0,by decide⟩),
-   pushAt 7808 2 10966,
-   opAt 7809 .JUMPI]
+  [opAt 7783 .JUMPDEST,
+   opAt 7784 (.Dup ⟨0,by decide⟩),
+   pushAt 7785 2 10966,
+   opAt 7786 .JUMPI]
 /-- The same test for `msize = 0`: the `JUMPI` falls through to `PUSH0 PUSH0 RETURN`
 (instructions 514..516, pc 3487..3489), which returns the empty byte array. -/
 def blkEmptyModulus :
     List (Challenge.EvmProof.Stepper.Located CycleSubmission.Artifact.artifact .Osaka) :=
-  [opAt 7806 .JUMPDEST,
-   opAt 7807 (.Dup ⟨0,by decide⟩),
-   pushAt 7808 2 10966,
-   opAt 7809 .JUMPI,
-   pushAt 7810 0 0,
-   opAt 7811 .RETURN]
+  [opAt 7783 .JUMPDEST,
+   opAt 7784 (.Dup ⟨0,by decide⟩),
+   pushAt 7785 2 10966,
+   opAt 7786 .JUMPI,
+   pushAt 7787 0 0,
+   opAt 7788 .RETURN]
 /- `blk1345` (the oversize bail target `BAIL3`, pristine instructions 1345..1350) is
 deleted with the size test that was its only predecessor: nothing jumps to it any more,
 so the bytes are not in the candidate and the block, `bail3State`, `run_sizeCheck_bail`,
@@ -48,139 +48,135 @@ pc 698 (instruction 488), which falls into the fixed-vector recogniser at pc 699
 empty stack. -/
 def blkZeroExpMiss :
     List (Challenge.EvmProof.Stepper.Located CycleSubmission.Artifact.artifact .Osaka) :=
-  [opAt 7775 .JUMPDEST,
-   pushAt 7776 1 32,
-   opAt 7777 .CALLDATALOAD,
-   pushAt 7778 2 865,
-   opAt 7779 .JUMPI,
-   opAt 632 .JUMPDEST]
+  [opAt 7752 .JUMPDEST,
+   pushAt 7753 1 32,
+   opAt 7754 .CALLDATALOAD,
+   pushAt 7755 2 865,
+   opAt 7756 .JUMPI,
+   opAt 631 .JUMPDEST]
 def blkZeroExpWide :
     List (Challenge.EvmProof.Stepper.Located CycleSubmission.Artifact.artifact .Osaka) :=
-  [opAt 7775 .JUMPDEST,
-   pushAt 7776 1 32,
-   opAt 7777 .CALLDATALOAD,
-   pushAt 7778 2 865,
-   opAt 7779 .JUMPI,
-   pushAt 7780 1 64,
-   opAt 7781 .CALLDATALOAD,
-   opAt 7782 (.Dup ⟨0,by decide⟩),
-   pushAt 7783 1 32,
-   opAt 7784 .LT,
-   pushAt 7785 2 10960,
-   opAt 7786 .JUMPI,
-   opAt 8262 .JUMPDEST,
-   opAt 8263 .POP,
-   pushAt 8264 2 865,
-   opAt 8265 .JUMP,
-   opAt 632 .JUMPDEST]
+  [opAt 7752 .JUMPDEST,
+   pushAt 7753 1 32,
+   opAt 7754 .CALLDATALOAD,
+   pushAt 7755 2 865,
+   opAt 7756 .JUMPI,
+   pushAt 7757 1 64,
+   opAt 7758 .CALLDATALOAD,
+   opAt 7759 (.Dup ⟨0,by decide⟩),
+   pushAt 7760 1 32,
+   opAt 7761 .LT,
+   pushAt 7762 2 10960,
+   opAt 7763 .JUMPI,
+   opAt 8238 .JUMPDEST,
+   opAt 8239 .POP,
+   pushAt 8240 2 865,
+   opAt 8241 .JUMP,
+   opAt 631 .JUMPDEST]
 def blkZeroExpHit :
     List (Challenge.EvmProof.Stepper.Located CycleSubmission.Artifact.artifact .Osaka) :=
-  [opAt 7775 .JUMPDEST,
-   pushAt 7776 1 32,
-   opAt 7777 .CALLDATALOAD,
-   pushAt 7778 2 865,
-   opAt 7779 .JUMPI,
-   pushAt 7780 1 64,
-   opAt 7781 .CALLDATALOAD,
-   opAt 7782 (.Dup ⟨0,by decide⟩),
-   pushAt 7783 1 32,
-   opAt 7784 .LT,
-   pushAt 7785 2 10960,
-   opAt 7786 .JUMPI,
-   pushAt 7787 0 0,
-   opAt 7788 .CALLDATALOAD,
-   pushAt 7789 1 96,
-   opAt 7790 .ADD,
-   opAt 7791 .CALLDATALOAD,
-   opAt 7792 (.Dup ⟨1,by decide⟩),
-   pushAt 7793 1 32,
-   opAt 7794 .SUB,
-   pushAt 7795 1 3,
-   opAt 7796 .SHL,
-   opAt 7797 .SHR,
-   pushAt 7798 1 1,
-   opAt 7799 .LT,
-   pushAt 7800 0 0,
-   opAt 7801 .MSTORE]
+  [opAt 7752 .JUMPDEST,
+   pushAt 7753 1 32,
+   opAt 7754 .CALLDATALOAD,
+   pushAt 7755 2 865,
+   opAt 7756 .JUMPI,
+   pushAt 7757 1 64,
+   opAt 7758 .CALLDATALOAD,
+   opAt 7759 (.Dup ⟨0,by decide⟩),
+   pushAt 7760 1 32,
+   opAt 7761 .LT,
+   pushAt 7762 2 10960,
+   opAt 7763 .JUMPI,
+   pushAt 7764 0 0,
+   opAt 7765 .CALLDATALOAD,
+   pushAt 7766 1 96,
+   opAt 7767 .ADD,
+   opAt 7768 .CALLDATALOAD,
+   opAt 7769 (.Dup ⟨1,by decide⟩),
+   pushAt 7770 1 32,
+   opAt 7771 .SUB,
+   pushAt 7772 1 3,
+   opAt 7773 .SHL,
+   opAt 7774 .SHR,
+   pushAt 7775 1 1,
+   opAt 7776 .LT,
+   pushAt 7777 0 0,
+   opAt 7778 .MSTORE]
 def blkZeroExpReturn :
     List (Challenge.EvmProof.Stepper.Located CycleSubmission.Artifact.artifact .Osaka) :=
-  [opAt 7802 (.Dup ⟨0,by decide⟩),
-   opAt 7803 .MSIZE,
-   opAt 7804 .SUB,
-   opAt 7805 .RETURN]
+  [opAt 7779 (.Dup ⟨0,by decide⟩),
+   opAt 7780 .MSIZE,
+   opAt 7781 .SUB,
+   opAt 7782 .RETURN]
 theorem jumpDestZeroExp : Decode.isValidJumpDest CycleSubmission.Artifact.bytecode 10280 = true :=
-  CycleSubmission.Global.Binding.jumpDest 7775 (by rfl)
+  CycleSubmission.Global.Binding.jumpDest 7752 (by rfl)
 theorem jumpDestZeroExpCleanup : Decode.isValidJumpDest CycleSubmission.Artifact.bytecode 10960 = true :=
-  CycleSubmission.Global.Binding.jumpDest 8262 (by rfl)
-@[simp] theorem packedEmptyPCs (i : Nat) (hi : 7806 ≤ i) (hii : i ≤ 7811) :
+  CycleSubmission.Global.Binding.jumpDest 8238 (by rfl)
+@[simp] theorem packedEmptyPCs (i : Nat) (hi : 7783 ≤ i) (hii : i ≤ 7788) :
     CycleSubmission.Artifact.artifact.instructionPC i =
-      ([10322,10323,10324,10327,10328,10329] : List Nat)[i - 7806]! := by
+      ([10322,10323,10324,10327,10328,10329] : List Nat)[i - 7783]! := by
   interval_cases i <;> rw [CycleSubmission.PCCertificate.selectedPC _ (by decide)] <;> rfl
-@[simp] theorem packedHeadPCs (i : Nat) (hi : 7775 ≤ i) (hii : i ≤ 7805) :
+@[simp] theorem packedHeadPCs (i : Nat) (hi : 7752 ≤ i) (hii : i ≤ 7782) :
     CycleSubmission.Artifact.artifact.instructionPC i =
-      ([10280,10281,10283,10284,10287,10288,10290,10291,10292,10294,10295,10298,10299,10300,10301,10303,10304,10305,10306,10308,10309,10311,10312,10313,10315,10316,10317,10318,10319,10320,10321] : List Nat)[i - 7775]! := by
+      ([10280,10281,10283,10284,10287,10288,10290,10291,10292,10294,10295,10298,10299,10300,10301,10303,10304,10305,10306,10308,10309,10311,10312,10313,10315,10316,10317,10318,10319,10320,10321] : List Nat)[i - 7752]! := by
   interval_cases i <;> rw [CycleSubmission.PCCertificate.selectedPC _ (by decide)] <;> rfl
-@[simp] theorem packedTailPCs (i : Nat) (hi : 7787 ≤ i) (hii : i ≤ 7805) :
+@[simp] theorem packedTailPCs (i : Nat) (hi : 7764 ≤ i) (hii : i ≤ 7782) :
     CycleSubmission.Artifact.artifact.instructionPC i =
-      ([10299,10300,10301,10303,10304,10305,10306,10308,10309,10311,10312,10313,10315,10316,10317,10318,10319,10320,10321] : List Nat)[i - 7787]! := by
+      ([10299,10300,10301,10303,10304,10305,10306,10308,10309,10311,10312,10313,10315,10316,10317,10318,10319,10320,10321] : List Nat)[i - 7764]! := by
   interval_cases i <;> rw [CycleSubmission.PCCertificate.selectedPC _ (by decide)] <;> rfl
-@[simp] theorem zeroExpCleanupPCs (i : Nat) (hi : 8262 ≤ i) (hii : i ≤ 8265) :
+@[simp] theorem zeroExpCleanupPCs (i : Nat) (hi : 8238 ≤ i) (hii : i ≤ 8241) :
     CycleSubmission.Artifact.artifact.instructionPC i =
-      ([10960,10961,10962,10965] : List Nat)[i - 8262]! := by
+      ([10960,10961,10962,10965] : List Nat)[i - 8238]! := by
   interval_cases i <;> rw [CycleSubmission.PCCertificate.selectedPC _ (by decide)] <;> rfl
 def blkZero12WidthMiss :
     List (Challenge.EvmProof.Stepper.Located CycleSubmission.Artifact.artifact .Osaka) :=
-  [opAt 8266 .JUMPDEST,
-   pushAt 8267 1 12,
-   opAt 8268 .XOR,
-   pushAt 8269 2 10280,
-   opAt 8270 .JUMPI]
+  [opAt 8242 .JUMPDEST,
+   pushAt 8243 1 12,
+   opAt 8244 .XOR,
+   pushAt 8245 2 10280,
+   opAt 8246 .JUMPI]
 def blkZero12Nonzero :
     List (Challenge.EvmProof.Stepper.Located CycleSubmission.Artifact.artifact .Osaka) :=
-  [opAt 8266 .JUMPDEST,
-   pushAt 8267 1 12,
-   opAt 8268 .XOR,
-   pushAt 8269 2 10280,
-   opAt 8270 .JUMPI,
-   pushAt 8271 0 0,
-   opAt 8272 .CALLDATALOAD,
-   pushAt 8273 1 32,
-   opAt 8274 .CALLDATALOAD,
-   opAt 8275 .ADD,
-   pushAt 8276 1 96,
-   opAt 8277 .ADD,
-   opAt 8278 .CALLDATALOAD,
-   pushAt 8279 1 160,
-   opAt 8280 .SHR,
-   pushAt 8281 2 865,
-   opAt 8282 .JUMPI,
-   opAt 632 .JUMPDEST]
+  [opAt 8242 .JUMPDEST,
+   pushAt 8243 1 12,
+   opAt 8244 .XOR,
+   pushAt 8245 2 10280,
+   opAt 8246 .JUMPI,
+   pushAt 8247 0 0,
+   opAt 8248 .CALLDATALOAD,
+   pushAt 8249 1 32,
+   opAt 8250 .CALLDATALOAD,
+   opAt 8251 .ADD,
+   pushAt 8252 1 96,
+   opAt 8253 .ADD,
+   opAt 8254 .CALLDATALOAD,
+   pushAt 8255 2 865,
+   opAt 8256 .JUMPI,
+   opAt 631 .JUMPDEST]
 def blkZero12Zero :
     List (Challenge.EvmProof.Stepper.Located CycleSubmission.Artifact.artifact .Osaka) :=
-  [opAt 8266 .JUMPDEST,
-   pushAt 8267 1 12,
-   opAt 8268 .XOR,
-   pushAt 8269 2 10280,
-   opAt 8270 .JUMPI,
-   pushAt 8271 0 0,
-   opAt 8272 .CALLDATALOAD,
-   pushAt 8273 1 32,
-   opAt 8274 .CALLDATALOAD,
-   opAt 8275 .ADD,
-   pushAt 8276 1 96,
-   opAt 8277 .ADD,
-   opAt 8278 .CALLDATALOAD,
-   pushAt 8279 1 160,
-   opAt 8280 .SHR,
-   pushAt 8281 2 865,
-   opAt 8282 .JUMPI,
-   pushAt 8283 1 12,
-   pushAt 8284 0 0,
-   opAt 8285 .RETURN]
+  [opAt 8242 .JUMPDEST,
+   pushAt 8243 1 12,
+   opAt 8244 .XOR,
+   pushAt 8245 2 10280,
+   opAt 8246 .JUMPI,
+   pushAt 8247 0 0,
+   opAt 8248 .CALLDATALOAD,
+   pushAt 8249 1 32,
+   opAt 8250 .CALLDATALOAD,
+   opAt 8251 .ADD,
+   pushAt 8252 1 96,
+   opAt 8253 .ADD,
+   opAt 8254 .CALLDATALOAD,
+   pushAt 8255 2 865,
+   opAt 8256 .JUMPI,
+   pushAt 8257 1 12,
+   pushAt 8258 0 0,
+   opAt 8259 .RETURN]
 theorem jumpDestZero12 : Decode.isValidJumpDest CycleSubmission.Artifact.bytecode 10966 = true :=
-  CycleSubmission.Global.Binding.jumpDest 8266 (by rfl)
-@[simp] theorem packedZero12PCs (i : Nat) (hi : 8266 ≤ i) (hii : i ≤ 8294) :
+  CycleSubmission.Global.Binding.jumpDest 8242 (by rfl)
+@[simp] theorem packedZero12PCs (i : Nat) (hi : 8242 ≤ i) (hii : i ≤ 8270) :
     CycleSubmission.Artifact.artifact.instructionPC i =
-      ([10966,10967,10969,10970,10973,10974,10975,10976,10978,10979,10980,10982,10983,10984,10986,10987,10990,10991,10993,10994,10995,10996,10997,10998,10999,11000,11001,11002,11003] : List Nat)[i - 8266]! := by
+      ([10966,10967,10969,10970,10973,10974,10975,10976,10978,10979,10980,10982,10983,10984,10987,10988,10990,10991,10992,10994,10995,10996,10997,10998,10999,11000,11001,11002,11003] : List Nat)[i - 8242]! := by
  interval_cases i <;> rw [CycleSubmission.PCCertificate.selectedPC _ (by decide)] <;> rfl
 end CycleSubmission.Global.Fast
