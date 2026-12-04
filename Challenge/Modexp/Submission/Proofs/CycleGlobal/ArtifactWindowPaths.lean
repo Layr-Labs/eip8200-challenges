@@ -48,64 +48,64 @@ private theorem instructionPC_add (p : Challenge.EvmProof.ProgramArtifact) (base
     assembleBytes_append,List.length_append]
 private def nine_base :
     WindowTwentyOneBinding.Block CycleSubmission.Artifact.artifact .Osaka 934 WindowTwentyOneEntry.baseProgram :=
-  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 654 1 934 WindowTwentyOneEntry.baseProgram
-    (by change 654+1 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
+  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 653 1 934 WindowTwentyOneEntry.baseProgram
+    (by change 653+1 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
     (by rw [Challenge.Modexp.Submission.Proofs.Bytecode.PCFast.instructionPC_eq_byteLength]; rfl)
     (by rw [Challenge.Modexp.Submission.Proofs.Fast.CRTSliceFast.locations_map]; rfl)
     (by decide)
 private def nine_modulus :
     WindowTwentyOneBinding.Block CycleSubmission.Artifact.artifact .Osaka 935 WindowTwentyOneEntry.modulusProgram :=
-  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 655 2 935 WindowTwentyOneEntry.modulusProgram
-    (by change 655+2 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
+  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 654 2 935 WindowTwentyOneEntry.modulusProgram
+    (by change 654+2 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
     (by rw [Challenge.Modexp.Submission.Proofs.Bytecode.PCFast.instructionPC_eq_byteLength]; rfl)
     (by rw [Challenge.Modexp.Submission.Proofs.Fast.CRTSliceFast.locations_map]; rfl)
     (by decide)
 private def nine_table :
   WindowTwentyOneBinding.Block CycleSubmission.Artifact.artifact .Osaka 937 WindowTwentyOneTableBuild.program :=
-  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 657 88 937 WindowTwentyOneTableBuild.program
-    (by change 657+88 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
+  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 656 88 937 WindowTwentyOneTableBuild.program
+    (by change 656+88 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
     (by rw [Challenge.Modexp.Submission.Proofs.Bytecode.PCFast.instructionPC_eq_byteLength]; rfl)
     (by rw [Challenge.Modexp.Submission.Proofs.Fast.CRTSliceFast.locations_map]; rfl)
     (by decide)
 private def nine_setup :
     WindowTwentyOneBinding.Block CycleSubmission.Artifact.artifact .Osaka 1026 WindowPrecopyRoute.setupProgram :=
-  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 745 3 1026 WindowPrecopyRoute.setupProgram
-    (by change 745+3 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
+  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 744 3 1026 WindowPrecopyRoute.setupProgram
+    (by change 744+3 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
     (by rw [Challenge.Modexp.Submission.Proofs.Bytecode.PCFast.instructionPC_eq_byteLength]; rfl)
     (by rw [Challenge.Modexp.Submission.Proofs.Fast.CRTSliceFast.locations_map]; rfl)
     (by decide)
 private def nine_copy :
     WindowTwentyOneBinding.Block CycleSubmission.Artifact.artifact .Osaka 1030 WindowPrecopyRoute.copyProgram :=
-  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 748 7 1030 WindowPrecopyRoute.copyProgram
-    (by change 748+7 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
+  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 747 7 1030 WindowPrecopyRoute.copyProgram
+    (by change 747+7 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
     (by rw [Challenge.Modexp.Submission.Proofs.Bytecode.PCFast.instructionPC_eq_byteLength]; rfl)
     (by rw [Challenge.Modexp.Submission.Proofs.Fast.CRTSliceFast.locations_map]; rfl)
     (by decide)
 private def nine_pool :
     WindowTwentyOneBinding.Block CycleSubmission.Artifact.artifact .Osaka 1038 WindowPrecopyRoute.poolProgram :=
-  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 755 314 1038 WindowPrecopyRoute.poolProgram
-    (by change 755+314 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
+  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 754 314 1038 WindowPrecopyRoute.poolProgram
+    (by change 754+314 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
     (by rw [Challenge.Modexp.Submission.Proofs.Bytecode.PCFast.instructionPC_eq_byteLength]; rfl)
     (by rw [Challenge.Modexp.Submission.Proofs.Fast.CRTSliceFast.locations_map]; rfl)
     (by decide)
 private def nine_first :
     WindowTwentyOneBinding.Block CycleSubmission.Artifact.artifact .Osaka 1352 WindowPrecopyRoute.firstProgram :=
-  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 1069 5 1352 WindowPrecopyRoute.firstProgram
-    (by change 1069+5 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
+  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 1068 5 1352 WindowPrecopyRoute.firstProgram
+    (by change 1068+5 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
     (by rw [Challenge.Modexp.Submission.Proofs.Bytecode.PCFast.instructionPC_eq_byteLength]; rfl)
     (by rw [Challenge.Modexp.Submission.Proofs.Fast.CRTSliceFast.locations_map]; rfl)
     (by decide)
 private def nine_head :
     WindowTwentyOneBinding.Block CycleSubmission.Artifact.artifact .Osaka 1361 (WindowPrecopyRoute.routeWindows 0 60) :=
-  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 1074 840 1361 (WindowPrecopyRoute.routeWindows 0 60)
-    (by change 1074+840 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
+  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 1073 840 1361 (WindowPrecopyRoute.routeWindows 0 60)
+    (by change 1073+840 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
     (by rw [Challenge.Modexp.Submission.Proofs.Bytecode.PCFast.instructionPC_eq_byteLength]; rfl)
     (by rw [Challenge.Modexp.Submission.Proofs.Fast.CRTSliceFast.locations_map]; rfl)
     (by decide)
 private def nine_tail :
     WindowTwentyOneBinding.Block CycleSubmission.Artifact.artifact .Osaka 2441 WindowPrecopyRoute.tailProgram :=
-  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 1914 49 2441 WindowPrecopyRoute.tailProgram
-    (by change 1914+49 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
+  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 1913 49 2441 WindowPrecopyRoute.tailProgram
+    (by change 1913+49 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
     (by rw [Challenge.Modexp.Submission.Proofs.Bytecode.PCFast.instructionPC_eq_byteLength]; rfl)
     (by rw [Challenge.Modexp.Submission.Proofs.Fast.CRTSliceFast.locations_map]; rfl)
     (by decide)
@@ -132,28 +132,28 @@ private def fermat_recheck :
     (by decide)
 private def fermat_join :
     WindowTwentyOneBinding.Block CycleSubmission.Artifact.artifact .Osaka 10947 FermatNext.joinProgram where
-  path := [CycleSubmission.Global.Fast.opAt 8253 .JUMPDEST,
-   CycleSubmission.Global.Fast.opAt 8254 (.Dup ⟨1,by decide⟩),
-   CycleSubmission.Global.Fast.opAt 8255 .NOT,
-   CycleSubmission.Global.Fast.opAt 8256 (.Dup ⟨1,by decide⟩),
-   CycleSubmission.Global.Fast.opAt 8257 .ADD,
-   CycleSubmission.Global.Fast.pushAt 8258 2 934,
-   CycleSubmission.Global.Fast.opAt 8259 .JUMPI]
+  path := [CycleSubmission.Global.Fast.opAt 8228 .JUMPDEST,
+   CycleSubmission.Global.Fast.opAt 8229 (.Dup ⟨1,by decide⟩),
+   CycleSubmission.Global.Fast.opAt 8230 .NOT,
+   CycleSubmission.Global.Fast.opAt 8231 (.Dup ⟨1,by decide⟩),
+   CycleSubmission.Global.Fast.opAt 8232 .ADD,
+   CycleSubmission.Global.Fast.pushAt 8233 2 934,
+   CycleSubmission.Global.Fast.opAt 8234 .JUMPI]
   instructions_eq := by rfl
   layout := by
-    have hp0 : CycleSubmission.Artifact.artifact.instructionPC 8253 = 10947 := by
+    have hp0 : CycleSubmission.Artifact.artifact.instructionPC 8228 = 10947 := by
       rw [CycleSubmission.PCCertificate.selectedPC _ (by decide)]; rfl
-    have hp1 : CycleSubmission.Artifact.artifact.instructionPC 8254 = 10948 := by
+    have hp1 : CycleSubmission.Artifact.artifact.instructionPC 8229 = 10948 := by
       rw [CycleSubmission.PCCertificate.selectedPC _ (by decide)]; rfl
-    have hp2 : CycleSubmission.Artifact.artifact.instructionPC 8255 = 10949 := by
+    have hp2 : CycleSubmission.Artifact.artifact.instructionPC 8230 = 10949 := by
       rw [CycleSubmission.PCCertificate.selectedPC _ (by decide)]; rfl
-    have hp3 : CycleSubmission.Artifact.artifact.instructionPC 8256 = 10950 := by
+    have hp3 : CycleSubmission.Artifact.artifact.instructionPC 8231 = 10950 := by
       rw [CycleSubmission.PCCertificate.selectedPC _ (by decide)]; rfl
-    have hp4 : CycleSubmission.Artifact.artifact.instructionPC 8257 = 10951 := by
+    have hp4 : CycleSubmission.Artifact.artifact.instructionPC 8232 = 10951 := by
       rw [CycleSubmission.PCCertificate.selectedPC _ (by decide)]; rfl
-    have hp5 : CycleSubmission.Artifact.artifact.instructionPC 8258 = 10952 := by
+    have hp5 : CycleSubmission.Artifact.artifact.instructionPC 8233 = 10952 := by
       rw [CycleSubmission.PCCertificate.selectedPC _ (by decide)]; rfl
-    have hp6 : CycleSubmission.Artifact.artifact.instructionPC 8259 = 10955 := by
+    have hp6 : CycleSubmission.Artifact.artifact.instructionPC 8234 = 10955 := by
       rw [CycleSubmission.PCCertificate.selectedPC _ (by decide)]; rfl
     simp [Challenge.Modexp.Submission.Proofs.Bytecode.WindowTwentyOneLocated.LinearPath,
       Challenge.Modexp.Submission.Proofs.Bytecode.WindowTwentyOneLocated.Linear,
@@ -162,13 +162,13 @@ private def fermat_join :
       Challenge.EvmProof.Word.ofNat_add_mod]
 private def fermat_toPrime :
     WindowTwentyOneBinding.Block CycleSubmission.Artifact.artifact .Osaka 10956 FermatNext.toPrimeProgram where
-  path := [CycleSubmission.Global.Fast.pushAt 8260 2 10660,
-   CycleSubmission.Global.Fast.opAt 8261 .JUMP]
+  path := [CycleSubmission.Global.Fast.pushAt 8235 2 10660,
+   CycleSubmission.Global.Fast.opAt 8236 .JUMP]
   instructions_eq := by rfl
   layout := by
-    have hp0 : CycleSubmission.Artifact.artifact.instructionPC 8260 = 10956 := by
+    have hp0 : CycleSubmission.Artifact.artifact.instructionPC 8235 = 10956 := by
       rw [CycleSubmission.PCCertificate.selectedPC _ (by decide)]; rfl
-    have hp1 : CycleSubmission.Artifact.artifact.instructionPC 8261 = 10959 := by
+    have hp1 : CycleSubmission.Artifact.artifact.instructionPC 8236 = 10959 := by
       rw [CycleSubmission.PCCertificate.selectedPC _ (by decide)]; rfl
     simp [Challenge.Modexp.Submission.Proofs.Bytecode.WindowTwentyOneLocated.LinearPath,
       Challenge.Modexp.Submission.Proofs.Bytecode.WindowTwentyOneLocated.Linear,
@@ -177,66 +177,75 @@ private def fermat_toPrime :
       Challenge.EvmProof.Word.ofNat_add_mod]
 private def fermat_prime :
     WindowTwentyOneBinding.Block CycleSubmission.Artifact.artifact .Osaka 10660 FermatNext.primeProgram :=
-  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 8072 11 10660 FermatNext.primeProgram
-    (by change 8072+11 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
+  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 8047 11 10660 FermatNext.primeProgram
+    (by change 8047+11 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
     (by rw [Challenge.Modexp.Submission.Proofs.Bytecode.PCFast.instructionPC_eq_byteLength]; rfl)
     (by rw [Challenge.Modexp.Submission.Proofs.Fast.CRTSliceFast.locations_map]; rfl)
     (by decide)
 private def fermat_jumpTail :
     WindowTwentyOneBinding.Block CycleSubmission.Artifact.artifact .Osaka 10710 FermatNext.jumpTailProgram :=
-  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 8083 2 10710 FermatNext.jumpTailProgram
-    (by change 8083+2 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
+  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 8058 2 10710 FermatNext.jumpTailProgram
+    (by change 8058+2 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
     (by rw [Challenge.Modexp.Submission.Proofs.Bytecode.PCFast.instructionPC_eq_byteLength]; rfl)
     (by rw [Challenge.Modexp.Submission.Proofs.Fast.CRTSliceFast.locations_map]; rfl)
     (by decide)
 private def fermat_tail :
     WindowTwentyOneBinding.Block CycleSubmission.Artifact.artifact .Osaka 10528 FermatNext.tailProgram :=
-  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 7960 1 10528 FermatNext.tailProgram
-    (by change 7960+1 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
+  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 7935 1 10528 FermatNext.tailProgram
+    (by change 7935+1 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
     (by rw [Challenge.Modexp.Submission.Proofs.Bytecode.PCFast.instructionPC_eq_byteLength]; rfl)
     (by rw [Challenge.Modexp.Submission.Proofs.Fast.CRTSliceFast.locations_map]; rfl)
     (by decide)
 private def fermat_result :
     WindowTwentyOneBinding.Block CycleSubmission.Artifact.artifact .Osaka 10529 FermatProgram.returnProgram :=
-  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 7961 9 10529 FermatProgram.returnProgram
-    (by change 7961+9 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
+  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 7936 9 10529 FermatProgram.returnProgram
+    (by change 7936+9 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
     (by rw [Challenge.Modexp.Submission.Proofs.Bytecode.PCFast.instructionPC_eq_byteLength]; rfl)
     (by rw [Challenge.Modexp.Submission.Proofs.Fast.CRTSliceFast.locations_map]; rfl)
     (by decide)
 private def fermat_genCheck :
-    WindowTwentyOneBinding.Block CycleSubmission.Artifact.artifact .Osaka 63 FermatNext.genCheckProgram :=
-  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 42 9 63 FermatNext.genCheckProgram
-    (by change 42+9 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
+    WindowTwentyOneBinding.Block CycleSubmission.Artifact.artifact .Osaka 66 FermatNext.genCheckProgram :=
+  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 45 7 66 FermatNext.genCheckProgram
+    (by change 45+7 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
     (by rw [Challenge.Modexp.Submission.Proofs.Bytecode.PCFast.instructionPC_eq_byteLength]; rfl)
     (by rw [Challenge.Modexp.Submission.Proofs.Fast.CRTSliceFast.locations_map]; rfl)
     (by decide)
 private def fermat_genLoad :
-    WindowTwentyOneBinding.Block CycleSubmission.Artifact.artifact .Osaka 74 FermatNext.genLoadProgram :=
-  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 51 18 74 FermatNext.genLoadProgram
-    (by change 51+18 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
+    WindowTwentyOneBinding.Block CycleSubmission.Artifact.artifact .Osaka 75 FermatNext.genLoadProgram :=
+  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 52 16 75 FermatNext.genLoadProgram
+    (by change 52+16 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
     (by rw [Challenge.Modexp.Submission.Proofs.Bytecode.PCFast.instructionPC_eq_byteLength]; rfl)
     (by rw [Challenge.Modexp.Submission.Proofs.Fast.CRTSliceFast.locations_map]; rfl)
     (by decide)
-private def fermat_fastJoin :
-    WindowTwentyOneBinding.Block CycleSubmission.Artifact.artifact .Osaka 48 FermatNext.fastJoinProgram :=
-  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 31 5 48 FermatNext.fastJoinProgram
-    (by change 31+5 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
-    (by rw [Challenge.Modexp.Submission.Proofs.Bytecode.PCFast.instructionPC_eq_byteLength]; rfl)
+private def fermat_redirect :
+    WindowTwentyOneBinding.Block CycleSubmission.Artifact.artifact .Osaka 48 ZeroBaseDispatch.redirectProgram :=
+  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 31 2 48 ZeroBaseDispatch.redirectProgram
+    (by change 31+2 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
+    (by rw [CycleSubmission.PCCertificate.selectedPC _ (by decide)]; rfl)
     (by rw [Challenge.Modexp.Submission.Proofs.Fast.CRTSliceFast.locations_map]; rfl)
     (by decide)
-private def fermat_fastToPrime :
-    WindowTwentyOneBinding.Block CycleSubmission.Artifact.artifact .Osaka 55 FermatNext.toPrimeProgram :=
-  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 36 2 55 FermatNext.toPrimeProgram
-    (by change 36+2 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
-    (by rw [Challenge.Modexp.Submission.Proofs.Bytecode.PCFast.instructionPC_eq_byteLength]; rfl)
+private def fermat_zeroGuard :
+    WindowTwentyOneBinding.Block CycleSubmission.Artifact.artifact .Osaka 52 ZeroBaseDispatch.guardProgram :=
+  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 33 9 52 ZeroBaseDispatch.guardProgram
+    (by change 33+9 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
+    (by rw [CycleSubmission.PCCertificate.selectedPC _ (by decide)]; rfl)
+    (by rw [Challenge.Modexp.Submission.Proofs.Fast.CRTSliceFast.locations_map]; rfl)
+    (by decide)
+private def fermat_zeroReturn :
+    WindowTwentyOneBinding.Block CycleSubmission.Artifact.artifact .Osaka 62 ZeroBaseDispatch.returnProgram :=
+  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 42 3 62 ZeroBaseDispatch.returnProgram
+    (by change 42+3 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
+    (by rw [CycleSubmission.PCCertificate.selectedPC _ (by decide)]; rfl)
     (by rw [Challenge.Modexp.Submission.Proofs.Fast.CRTSliceFast.locations_map]; rfl)
     (by decide)
 def fermatPaths : FermatNext.Paths CycleSubmission.Artifact.artifact .Osaka where
   fast := fermat_fast
   merge := fermat_merge
   recheck := fermat_recheck
-  fastJoin := fermat_fastJoin
-  fastToPrime := fermat_fastToPrime
+  fastRedirect := fermat_redirect
+  zeroGuard := fermat_zeroGuard
+  zeroReturn := fermat_zeroReturn
+  genCheckJump := CycleSubmission.Global.Binding.jumpDest 45 (by rfl)
   join := fermat_join
   toPrime := fermat_toPrime
   prime := fermat_prime
@@ -245,12 +254,12 @@ def fermatPaths : FermatNext.Paths CycleSubmission.Artifact.artifact .Osaka wher
   result := fermat_result
   genCheck := fermat_genCheck
   genLoad := fermat_genLoad
-  routeJump := by exact CycleSubmission.Global.Binding.jumpDest 654 (by rfl)
-  joinJump := CycleSubmission.Global.Binding.jumpDest 8253 (by rfl)
-  tailJump := by exact CycleSubmission.Global.Binding.jumpDest 7960 (by rfl)
-  bigJump := by exact CycleSubmission.Global.Binding.jumpDest 133 (by rfl)
-  primeJump := by exact CycleSubmission.Global.Binding.jumpDest 8072 (by rfl)
-  genJump := by exact CycleSubmission.Global.Binding.jumpDest 42 (by rfl)
+  routeJump := by exact CycleSubmission.Global.Binding.jumpDest 653 (by rfl)
+  joinJump := CycleSubmission.Global.Binding.jumpDest 8228 (by rfl)
+  tailJump := by exact CycleSubmission.Global.Binding.jumpDest 7935 (by rfl)
+  bigJump := by exact CycleSubmission.Global.Binding.jumpDest 132 (by rfl)
+  primeJump := by exact CycleSubmission.Global.Binding.jumpDest 8047 (by rfl)
+  genJump := by exact CycleSubmission.Global.Binding.jumpDest 33 (by rfl)
 def twentyOnePaths : WindowDispatchCore.Paths CycleSubmission.Artifact.artifact .Osaka where
   base := nine_base
   modulus := nine_modulus
