@@ -18,10 +18,10 @@ def postProgram : List Instr := [
   .push 0 0,
    .op .RETURN]
 def pre : Block Artifact.artifact .Osaka 896 preProgram :=
-  WindowTwentyOneSlice.block Artifact.wellFormed 648 3 896 preProgram
+  WindowTwentyOneSlice.block Artifact.wellFormed 647 3 896 preProgram
     (by decide) (by rfl) (by rfl) (by decide)
 def post : Block Artifact.artifact .Osaka 932 postProgram :=
-  WindowTwentyOneSlice.block Artifact.wellFormed 652 2 932 postProgram
+  WindowTwentyOneSlice.block Artifact.wellFormed 651 2 932 postProgram
     (by decide) (by rfl) (by rfl) (by decide)
 def answerBytes : ByteArray := Data.Bytes.natToBytesPadded MemoCert.answer 32
 def entry (input : ByteArray) : State :=
@@ -50,7 +50,7 @@ theorem run_pre (input : ByteArray) :
 def steps_pre (input : ByteArray) : GasSteps (entry input) (copied input) :=
   pre.steps (envEntry input) rfl (run_pre input)
 theorem size_decodes (input : ByteArray) : (copied input).decodedOp = some .MSIZE := by
-  have h := Stepper.decodes_of_artifact Artifact.artifact (copied input) 651 (.op .MSIZE)
+  have h := Stepper.decodes_of_artifact Artifact.artifact (copied input) 650 (.op .MSIZE)
     rfl (by rfl) (by rfl) (by exact ⟨by decide,by trivial,by rfl⟩)
   exact h
 def steps_size (input : ByteArray) : GasSteps (copied input) (sized input) := by
