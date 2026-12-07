@@ -177,15 +177,29 @@ private def fermat_toPrime :
       Challenge.EvmProof.Word.ofNat_add_mod]
 private def fermat_prime :
     WindowTwentyOneBinding.Block CycleSubmission.Artifact.artifact .Osaka 10660 FermatNext.primeProgram :=
-  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 8072 11 10660 FermatNext.primeProgram
-    (by change 8072+11 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
+  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 8072 7 10660 FermatNext.primeProgram
+    (by change 8072+7 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
+    (by rw [Challenge.Modexp.Submission.Proofs.Bytecode.PCFast.instructionPC_eq_byteLength]; rfl)
+    (by rw [Challenge.Modexp.Submission.Proofs.Fast.CRTSliceFast.locations_map]; rfl)
+    (by decide)
+private def fermat_bn :
+    WindowTwentyOneBinding.Block CycleSubmission.Artifact.artifact .Osaka 10674 FermatNext.bnProgram :=
+  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 8079 5 10674 FermatNext.bnProgram
+    (by change 8079+5 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
+    (by rw [Challenge.Modexp.Submission.Proofs.Bytecode.PCFast.instructionPC_eq_byteLength]; rfl)
+    (by rw [Challenge.Modexp.Submission.Proofs.Fast.CRTSliceFast.locations_map]; rfl)
+    (by decide)
+private def fermat_test :
+    WindowTwentyOneBinding.Block CycleSubmission.Artifact.artifact .Osaka 11003 FermatNext.testProgram :=
+  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 8294 3 11003 FermatNext.testProgram
+    (by change 8294+3 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
     (by rw [Challenge.Modexp.Submission.Proofs.Bytecode.PCFast.instructionPC_eq_byteLength]; rfl)
     (by rw [Challenge.Modexp.Submission.Proofs.Fast.CRTSliceFast.locations_map]; rfl)
     (by decide)
 private def fermat_jumpTail :
-    WindowTwentyOneBinding.Block CycleSubmission.Artifact.artifact .Osaka 10710 FermatNext.jumpTailProgram :=
-  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 8083 2 10710 FermatNext.jumpTailProgram
-    (by change 8083+2 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount]; decide)
+    WindowTwentyOneBinding.Block CycleSubmission.Artifact.artifact .Osaka 11008 FermatNext.jumpTailProgram :=
+  WindowTwentyOneSlice.block CycleSubmission.Artifact.wellFormed 8297 2 11008 FermatNext.jumpTailProgram
+    (by change 8297+2 ≤ CycleSubmission.Artifact.instructions.length; rw [CycleSubmission.Artifact.instructionCount])
     (by rw [Challenge.Modexp.Submission.Proofs.Bytecode.PCFast.instructionPC_eq_byteLength]; rfl)
     (by rw [Challenge.Modexp.Submission.Proofs.Fast.CRTSliceFast.locations_map]; rfl)
     (by decide)
@@ -239,6 +253,9 @@ def fermatPaths : FermatNext.Paths CycleSubmission.Artifact.artifact .Osaka wher
   fastToPrime := fermat_fastToPrime
   join := fermat_join
   toPrime := fermat_toPrime
+  bn := fermat_bn
+  test := fermat_test
+  testJump := CycleSubmission.Global.Binding.jumpDest 8294 (by rfl)
   prime := fermat_prime
   jumpTail := fermat_jumpTail
   tail := fermat_tail

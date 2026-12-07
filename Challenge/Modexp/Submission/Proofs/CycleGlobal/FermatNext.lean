@@ -210,14 +210,9 @@ jumps here; the join guard already established `exponent = modulus - 1`. -/
 def tailProgram : List Instr :=
   [
   .op .JUMPDEST]
-def primeValueProgram : List Instr :=
-  [.op (.Dup dA0),.push 32 FermatProgram.bn,.op .EQ,
-   .op (.Dup dA1),.push 5 4294968272,.op .NOT,
-   .op .EQ,.op .OR]
-/-- The special-prime test at 10530: BN254 or secp256k1 modulus goes to the Fermat result. -/
-def primeProgram : List Instr :=
-  [
-  .op .JUMPDEST]++primeValueProgram++[.push 2 10528,.op .JUMPI]
+def primeProgram : List Instr := [.op .JUMPDEST,.op (.Dup dA0),.push 5 4294968272,.op .NOT,.op .EQ,.push 2 10528,.op .JUMPI]
+def bnProgram : List Instr := [.op (.Dup dA0),.push 32 FermatProgram.bn,.op .EQ,.push 2 11003,.op .JUMP]
+def testProgram : List Instr := [.op .JUMPDEST,.push 2 10528,.op .JUMPI]
 /-- The merged test word. -/
 def mergeWord (calldata : ByteArray) (modulus exponent : UInt256) : UInt256 :=
   UInt256.shiftRight (modulus - exponent)
@@ -418,48 +413,37 @@ theorem run_gen_load (template : State) (b : UInt256) (rest : List UInt256)
     Challenge.EvmProof.Word.word_toNat_ofNat,
     Challenge.EvmProof.Word.succ_ofNat_mod,Challenge.EvmProof.Word.ofNat_add_mod]
 theorem run_prime (template : State) (modulus : UInt256) (rest : List UInt256)
-    (hrest : rest.length ≤ 999)
-    (htarget : Decode.isValidJumpDest template.executionEnv.code 10528 = true) :
+    (hrest : rest.length ≤ 999) (htarget : Decode.isValidJumpDest template.executionEnv.code 10528 = true) :
     runInstructions primeProgram (framed template (UInt256.ofNat 10660) (modulus::rest)) =
-    some (framed template
-      (if (FermatProgram.primeValue modulus).toNat = 0
-        then UInt256.ofNat 10710 else UInt256.ofNat 10528)
-      (modulus::rest)) := by
-  have hc0 : rest.length + 1 < 1024 := by omega
+      some (framed template (if (UInt256.eq FermatProgram.secp modulus).toNat = 0 then UInt256.ofNat 10674 else UInt256.ofNat 10528) (modulus::rest)) := by
   have hc1 : rest.length + 1 < 1024 := by omega
   have hc2 : rest.length + 2 < 1024 := by omega
   have hc3 : rest.length + 3 < 1024 := by omega
   have hc4 : rest.length + 4 < 1024 := by omega
-  have hd : runInstructions [.op .JUMPDEST]
-      (framed template (UInt256.ofNat 10660) (modulus::rest)) =
-      some (framed template (UInt256.ofNat 10661) (modulus::rest)) := by
-    simp [runInstructions,framed,Challenge.EvmProof.Stepper.runInstr,hc0,
-      Challenge.EvmProof.Word.succ_ofNat_mod,Challenge.EvmProof.Word.ofNat_add_mod]
-  have hv : runInstructions primeValueProgram
-      (framed template (UInt256.ofNat 10661) (modulus::rest)) =
-      some (framed template (UInt256.ofNat 10706)
-        (FermatProgram.primeValue modulus::modulus::rest)) := by
-    simp (config := { maxSteps := 500000 })
-      [primeValueProgram,FermatProgram.primeValue,runInstructions,framed,
-        Challenge.EvmProof.Stepper.runInstr,hc1,hc2,hc3,hc4,
-        Challenge.EvmProof.Word.succ_ofNat_mod,Challenge.EvmProof.Word.ofNat_add_mod]
-  have ht : runInstructions [.push 2 10528,.op .JUMPI]
-      (framed template (UInt256.ofNat 10706)
-        (FermatProgram.primeValue modulus::modulus::rest)) =
-      some (framed template
-        (if (FermatProgram.primeValue modulus).toNat = 0
-          then UInt256.ofNat 10710 else UInt256.ofNat 10528)
-        (modulus::rest)) := by
-    by_cases hp : (FermatProgram.primeValue modulus).toNat = 0 <;>
-      simp [runInstructions,framed,Challenge.EvmProof.Stepper.runInstr,
-        hc1,hc2,htarget,UInt256.isTrue,hp,
-        Challenge.EvmProof.Word.literal_eq_ofNat,Challenge.EvmProof.Word.word_toNat_ofNat,
-        Challenge.EvmProof.Word.succ_ofNat_mod,Challenge.EvmProof.Word.ofNat_add_mod] <;>
-      omega
-  exact runInstructions_append_some _ _ _ _ _ (runInstructions_append_some _ _ _ _ _ hd hv) ht
+  by_cases h : (UInt256.eq FermatProgram.secp modulus).toNat = 0 <;>
+    simp (config := { maxSteps := 500000 }) [primeProgram,runInstructions,framed,Challenge.EvmProof.Stepper.runInstr,hc1,hc2,hc3,hc4,htarget,UInt256.isTrue,h,Challenge.EvmProof.Word.literal_eq_ofNat,Challenge.EvmProof.Word.word_toNat_ofNat,Challenge.EvmProof.Word.succ_ofNat_mod,Challenge.EvmProof.Word.ofNat_add_mod]
+theorem run_bn (template : State) (modulus : UInt256) (rest : List UInt256)
+    (hrest : rest.length ≤ 999) (htarget : Decode.isValidJumpDest template.executionEnv.code 11003 = true) :
+    runInstructions bnProgram (framed template (UInt256.ofNat 10674) (modulus::rest)) =
+      some (framed template (UInt256.ofNat 11003) (UInt256.eq FermatProgram.bn modulus::modulus::rest)) := by
+  have hc1 : rest.length + 1 < 1024 := by omega
+  have hc2 : rest.length + 2 < 1024 := by omega
+  have hc3 : rest.length + 3 < 1024 := by omega
+  have hc4 : rest.length + 4 < 1024 := by omega
+  simp (config := { maxSteps := 500000 }) [bnProgram,runInstructions,framed,Challenge.EvmProof.Stepper.runInstr,hc1,hc2,hc3,hc4,htarget,UInt256.isTrue,Challenge.EvmProof.Word.literal_eq_ofNat,Challenge.EvmProof.Word.word_toNat_ofNat,Challenge.EvmProof.Word.succ_ofNat_mod,Challenge.EvmProof.Word.ofNat_add_mod]
+theorem run_test (template : State) (modulus : UInt256) (rest : List UInt256)
+    (hrest : rest.length ≤ 999) (htarget : Decode.isValidJumpDest template.executionEnv.code 10528 = true) :
+    runInstructions testProgram (framed template (UInt256.ofNat 11003) ((UInt256.eq FermatProgram.bn modulus)::modulus::rest)) =
+      some (framed template (if (UInt256.eq FermatProgram.bn modulus).toNat = 0 then UInt256.ofNat 11008 else UInt256.ofNat 10528) (modulus::rest)) := by
+  have hc1 : rest.length + 1 < 1024 := by omega
+  have hc2 : rest.length + 2 < 1024 := by omega
+  have hc3 : rest.length + 3 < 1024 := by omega
+  have hc4 : rest.length + 4 < 1024 := by omega
+  by_cases h : (UInt256.eq FermatProgram.bn modulus).toNat = 0 <;>
+    simp (config := { maxSteps := 500000 }) [testProgram,runInstructions,framed,Challenge.EvmProof.Stepper.runInstr,hc1,hc2,hc3,hc4,htarget,UInt256.isTrue,h,Challenge.EvmProof.Word.literal_eq_ofNat,Challenge.EvmProof.Word.word_toNat_ofNat,Challenge.EvmProof.Word.succ_ofNat_mod,Challenge.EvmProof.Word.ofNat_add_mod]
 theorem run_jumpTail (template : State) (rest : List UInt256) (hrest : rest.length < 1023)
     (htarget : Decode.isValidJumpDest template.executionEnv.code 934 = true) :
-    runInstructions jumpTailProgram (framed template (UInt256.ofNat 10710) rest) =
+    runInstructions jumpTailProgram (framed template (UInt256.ofNat 11008) rest) =
     some (framed template (UInt256.ofNat 934) rest) := by
   have hc : rest.length < 1024 := by omega
   have hc1 : rest.length+1 < 1024 := by omega
@@ -487,7 +471,10 @@ structure Paths (artifact : Challenge.EvmProof.ProgramArtifact) (fork : Fork) wh
   join : WindowTwentyOneBinding.Block artifact fork 10947 joinProgram
   toPrime : WindowTwentyOneBinding.Block artifact fork 10956 toPrimeProgram
   prime : WindowTwentyOneBinding.Block artifact fork 10660 primeProgram
-  jumpTail : WindowTwentyOneBinding.Block artifact fork 10710 jumpTailProgram
+  bn : WindowTwentyOneBinding.Block artifact fork 10674 bnProgram
+  test : WindowTwentyOneBinding.Block artifact fork 11003 testProgram
+  testJump : Decode.isValidJumpDest artifact.code 11003 = true
+  jumpTail : WindowTwentyOneBinding.Block artifact fork 11008 jumpTailProgram
   tail : WindowTwentyOneBinding.Block artifact fork 10528 tailProgram
   result : WindowTwentyOneBinding.Block artifact fork 10529 FermatProgram.returnProgram
   genCheck : WindowTwentyOneBinding.Block artifact fork 63 genCheckProgram

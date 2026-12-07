@@ -697,7 +697,7 @@ private theorem instructionsPart62_wf :
   all_goals decide
 
 private def instructionsPart63 : List Instr :=
-  [i3,i82,.op (.Swap swap14),i29,.op (.Swap swap13),i2,i51,i44,i20,i0,.push 32 21888242871839275222246405745257275088696311157297823662689037894645226208583,.op .EQ,i5,.push 5 4294968272,i76,.op .EQ,i59,.push 2 10528,i34,.push 2 934,i44,i20,i9,i45,i54,i78,i54,i2,i0,i10,i43,i16,.push 2 1600,i2,i53,i45,i2,i9,i43,i3,i22,i0,i22,i19,i1,i14,.op .ADDMOD,i16,i29,i13,i6,i9,i5,i36,i43,i6,i5,i23,i2,i6,i45,i2,i29,i52,i16,i29,i20,.push 32 115792089237316195423570985008687907853269984665640564039457584007913129639935,i15,i10,i46,i14,i3,i59,i0,i27,i6,i14,i25,i7,i1,i5,i86,i18,i0,i14,i46,i16,i29,i29,i5,i27,i6,i7,i25,i19,i1,i0,i14,i46,i29,i5,i7,i3,.push 2 2176,i2,i5,i3,i0,.push 2 2176,i18,i5,i46,i17,i46,i29,i29,i3,i5,i24,i6,i7,i27,i19,i1,i0,i14,i46]
+  [i3,i82,.op (.Swap swap14),i29,.op (.Swap swap13),i2,i51,i44,i20,i0,.push 5 4294968272,i76,.op .EQ,.push 2 10528,i34,i0,.push 32 21888242871839275222246405745257275088696311157297823662689037894645226208583,.op .EQ,.push 2 11003,i44,.op .STOP,i20,i9,i45,i54,i78,i54,i2,i0,i10,i43,i16,.push 2 1600,i2,i53,i45,i2,i9,i43,i3,i22,i0,i22,i19,i1,i14,.op .ADDMOD,i16,i29,i13,i6,i9,i5,i36,i43,i6,i5,i23,i2,i6,i45,i2,i29,i52,i16,i29,i20,.push 32 115792089237316195423570985008687907853269984665640564039457584007913129639935,i15,i10,i46,i14,i3,i59,i0,i27,i6,i14,i25,i7,i1,i5,i86,i18,i0,i14,i46,i16,i29,i29,i5,i27,i6,i7,i25,i19,i1,i0,i14,i46,i29,i5,i7,i3,.push 2 2176,i2,i5,i3,i0,.push 2 2176,i18,i5,i46,i17,i46,i29,i29,i3,i5,i24,i6,i7,i27,i19,i1,i0,i14,i46]
 
 private theorem instructionsPart63_wf :
     instructionsPart63.all (fun instruction => decide (WellFormed .Osaka instruction)) = true := by
@@ -706,7 +706,7 @@ private theorem instructionsPart63_wf :
   all_goals decide
 
 private def instructionsPart64 : List Instr :=
-  [i29,i5,i7,i3,.push 2 2144,i2,i5,i3,i0,.push 2 2144,i18,i5,i46,i17,i46,i29,i29,i3,i56,i2,i7,i7,i14,i6,i15,i19,i1,i0,i14,i46,i29,i5,i7,i3,i45,i2,i5,i3,i0,i45,i18,i5,i46,i17,i46,i29,i29,i3,i54,i2,i3,i29,.push 2 3223,i34,i3,i0,i14,i34,i40,i74,i44,i20,i5,i76,i5,i3,.push 2 934,i34,.push 2 10660,i44,i20,i40,.push 2 865,i44,i20,.push 1 12,.op .XOR,.push 2 10280,i34,i23,i31,i35,i31,i3,i37,i3,i31,i38,i43,.push 2 865,i34,.push 1 12,i23,i65,i20,i3,i0,i14,i34,i40,i74,i44]
+  [i29,i5,i7,i3,.push 2 2144,i2,i5,i3,i0,.push 2 2144,i18,i5,i46,i17,i46,i29,i29,i3,i56,i2,i7,i7,i14,i6,i15,i19,i1,i0,i14,i46,i29,i5,i7,i3,i45,i2,i5,i3,i0,i45,i18,i5,i46,i17,i46,i29,i29,i3,i54,i2,i3,i29,.push 2 3223,i34,i3,i0,i14,i34,i40,i74,i44,i20,i5,i76,i5,i3,.push 2 934,i34,.push 2 10660,i44,i20,i40,.push 2 865,i44,i20,.push 1 12,.op .XOR,.push 2 10280,i34,i23,i31,i35,i31,i3,i37,i3,i31,i38,i43,.push 2 865,i34,.push 1 12,i23,i65,i20,i3,i0,i14,i34,i40,i74,i44,i20,.push 2 10528,i34,.push 2 934,i44]
 
 private theorem instructionsPart64_wf :
     instructionsPart64.all (fun instruction => decide (WellFormed .Osaka instruction)) = true := by
@@ -724,7 +724,7 @@ theorem instructionChunks_flatten : instructionChunks.flatten = instructions := 
 theorem instruction_get (i : Nat) : instructions[i]? = CycleSubmission.ChunkLookup.get? instructionChunks i := by
   rw [← instructionChunks_flatten]
   exact (CycleSubmission.ChunkLookup.get?_eq instructionChunks instructionChunks_valid i).symm
-theorem instructionCount : instructions.length = 8294 := by decide
+theorem instructionCount : instructions.length = 8299 := by decide
 theorem assembly : assemble instructions = bytecode := by rfl
 def artifact : ProgramArtifact where
   code := bytecode
@@ -733,7 +733,7 @@ def artifact : ProgramArtifact where
 theorem wellFormed : AllWellFormed artifact .Osaka := by
   unfold AllWellFormed artifact instructions
   simp only [List.all_append,instructionsPart0_wf,instructionsPart1_wf,instructionsPart2_wf,instructionsPart3_wf,instructionsPart4_wf,instructionsPart5_wf,instructionsPart6_wf,instructionsPart7_wf,instructionsPart8_wf,instructionsPart9_wf,instructionsPart10_wf,instructionsPart11_wf,instructionsPart12_wf,instructionsPart13_wf,instructionsPart14_wf,instructionsPart15_wf,instructionsPart16_wf,instructionsPart17_wf,instructionsPart18_wf,instructionsPart19_wf,instructionsPart20_wf,instructionsPart21_wf,instructionsPart22_wf,instructionsPart23_wf,instructionsPart24_wf,instructionsPart25_wf,instructionsPart26_wf,instructionsPart27_wf,instructionsPart28_wf,instructionsPart29_wf,instructionsPart30_wf,instructionsPart31_wf,instructionsPart32_wf,instructionsPart33_wf,instructionsPart34_wf,instructionsPart35_wf,instructionsPart36_wf,instructionsPart37_wf,instructionsPart38_wf,instructionsPart39_wf,instructionsPart40_wf,instructionsPart41_wf,instructionsPart42_wf,instructionsPart43_wf,instructionsPart44_wf,instructionsPart45_wf,instructionsPart46_wf,instructionsPart47_wf,instructionsPart48_wf,instructionsPart49_wf,instructionsPart50_wf,instructionsPart51_wf,instructionsPart52_wf,instructionsPart53_wf,instructionsPart54_wf,instructionsPart55_wf,instructionsPart56_wf,instructionsPart57_wf,instructionsPart58_wf,instructionsPart59_wf,instructionsPart60_wf,instructionsPart61_wf,instructionsPart62_wf,instructionsPart63_wf,instructionsPart64_wf,Bool.and_self]
-theorem bytecodeSize : bytecode.size = 11003 := by
+theorem bytecodeSize : bytecode.size = 11012 := by
   simp only [bytecode,ByteArray.size_append]
   decide
 end CycleSubmission.Artifact

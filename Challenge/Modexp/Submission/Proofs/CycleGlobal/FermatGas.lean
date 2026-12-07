@@ -98,28 +98,46 @@ def handledFrom {artifact : ProgramArtifact} {fork : Fork}
     WindowDispatchCore.handled legacy template env hcall input tail htail hmatch
   by_cases hs : (FermatNext.fermatDiff m e).toNat = 0
   · have commonSteps := yes hs
-    have hpraw := FermatNext.run_prime (context template input) m (coreStack input tail)
-      (by simp [coreStack]; omega) htailjump
+    have hlen : (coreStack input tail).length ≤ 999 := by simp [coreStack]; omega
+    have hpraw := FermatNext.run_prime (context template input) m (coreStack input tail) hlen htailjump
+    have steps : GasSteps (withModulus template input tail 10660)
+        (withModulus template input tail (if (FermatProgram.primeValue m).toNat = 0 then 11008 else 10528)) := by
+      have zero (a : UInt256) : (UInt256.eq a m).toNat = 0 ↔ m ≠ a := by
+        rw [show (UInt256.eq a m).toNat = 0 ↔ UInt256.eq a m = 0 from ⟨fun h => Word.word_ext h,fun h => by rw [h]; rfl⟩, FermatProgram.eq_zero_iff,ne_comm]
+      by_cases hs0 : (UInt256.eq FermatProgram.secp m).toNat = 0
+      · rw [if_pos hs0] at hpraw
+        have p : GasSteps (withModulus template input tail 10660) (withModulus template input tail 10674) := paths.prime.steps (ec.transfer rfl rfl) rfl hpraw
+        have ht : Decode.isValidJumpDest (context template input).executionEnv.code 11003 = true := by rw [ec.code]; exact paths.testJump
+        have rb := FermatNext.run_bn (context template input) m (coreStack input tail) hlen ht
+        let mid := WindowTwentyOneEntry.framed (context template input) (UInt256.ofNat 11003) (UInt256.eq FermatProgram.bn m::m::coreStack input tail)
+        have b : GasSteps (withModulus template input tail 10674) mid := paths.bn.steps (ec.transfer rfl rfl) rfl rb
+        have rt := FermatNext.run_test (context template input) m (coreStack input tail) hlen htailjump
+        by_cases hb0 : (UInt256.eq FermatProgram.bn m).toNat = 0
+        · have miss : (FermatProgram.primeValue m).toNat = 0 := by by_contra hn; exact ((FermatProgram.primeValue_nonzero m).mp hn).elim ((zero _).mp hb0) ((zero _).mp hs0)
+          rw [if_pos miss]; rw [if_pos hb0] at rt
+          exact (p.trans b).trans (paths.test.steps (ec.transfer rfl rfl) rfl rt)
+        · have hit := (FermatProgram.primeValue_nonzero m).mpr (Or.inl (by by_contra h; exact hb0 ((zero _).mpr h)))
+          rw [if_neg hit]; rw [if_neg hb0] at rt
+          exact (p.trans b).trans (paths.test.steps (ec.transfer rfl rfl) rfl rt)
+      · have hit := (FermatProgram.primeValue_nonzero m).mpr (Or.inr (by by_contra h; exact hs0 ((zero _).mpr h)))
+        rw [if_neg hit]; rw [if_neg hs0] at hpraw
+        exact paths.prime.steps (ec.transfer rfl rfl) rfl hpraw
     by_cases hp : (FermatProgram.primeValue m).toNat = 0
-    · rw [if_pos hp] at hpraw
-      have primeSteps : GasSteps (withModulus template input tail 10660) (withModulus template input tail 10710) :=
-        paths.prime.steps (ec.transfer rfl rfl) rfl hpraw
+    · rw [if_pos hp] at steps
       have hjraw := FermatNext.run_jumpTail (context template input) (m::coreStack input tail)
         (by simp [coreStack]; omega) hjump
-      have jumpSteps : GasSteps (withModulus template input tail 10710)
+      have jumpSteps : GasSteps (withModulus template input tail 11008)
           (WindowDispatchCore.entryState template input tail) :=
         paths.jumpTail.steps (ec.transfer rfl rfl) rfl hjraw
-      exact ⟨oldFinal,⟨((commonSteps.trans primeSteps).trans jumpSteps).trans oldTrace⟩,oldDone,oldResult⟩
-    · rw [if_neg hp] at hpraw
-      have primeSteps : GasSteps (withModulus template input tail 10660) (withModulus template input tail 10528) :=
-        paths.prime.steps (ec.transfer rfl rfl) rfl hpraw
+      exact ⟨oldFinal,⟨((commonSteps.trans steps).trans jumpSteps).trans oldTrace⟩,oldDone,oldResult⟩
+    · rw [if_neg hp] at steps
       have htraw := FermatNext.run_tail (context template input) m e (shiftWord input::tail)
         (by simp; omega)
       have tailSteps : GasSteps (withModulus template input tail 10528) (withModulus template input tail 10529) :=
         paths.tail.steps (ec.transfer rfl rfl) rfl htraw
       obtain ⟨final,⟨trace⟩,done,result⟩ :=
         fermatHandled paths template env hcall input tail htail hmatch hbn hsecp hs hp
-      exact ⟨final,⟨((commonSteps.trans primeSteps).trans tailSteps).trans trace⟩,done,result⟩
+      exact ⟨final,⟨((commonSteps.trans steps).trans tailSteps).trans trace⟩,done,result⟩
   · exact ⟨oldFinal,⟨(no hs).trans oldTrace⟩,oldDone,oldResult⟩
 def handled {artifact : ProgramArtifact} {fork : Fork}
     (paths : FermatNext.Paths artifact fork) (legacy : WindowDispatchCore.Paths artifact fork)
